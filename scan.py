@@ -1,4 +1,4 @@
-"""Public RSS market news collection for Nitto Bento. No Copilot Think Deeper claim."""
+"""Public RSS market news collection for Nitto Bento."""
 import datetime as dt
 import email.utils
 import hashlib
@@ -73,6 +73,6 @@ if not success:
 cutoff = (now.date() - dt.timedelta(days=60)).isoformat()
 items = [item for item in items if item.get('type') != 'unverified' or item.get('date','') >= cutoff]
 existing['items'] = items
-existing['updated'] = now.strftime('%Y-%m-%d %H:%M UTC | Automated RSS scan (not Think Deeper)')
+existing['updated'] = now.strftime('%Y-%m-%d %H:%M UTC | Automated RSS scan')
 DATA.write_text(json.dumps(existing, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 print(f'RSS sources successful: {success}/{len(searches)}; new headlines: {added}; total: {len(items)}')
