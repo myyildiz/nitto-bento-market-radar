@@ -25,6 +25,8 @@ jobs:
         env:
           CUSTOMER_SITES_JSON: ${{ secrets.CUSTOMER_SITES_JSON }}
         run: python application_scan.py
+      - name: Add source-based market news summaries
+        run: python enrich_all.py
       - name: Save results
         run: |
           git config user.name market-radar-bot
