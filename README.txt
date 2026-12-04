@@ -1,14 +1,16 @@
-PUBLIC-SAFE MARKET RADAR EXTENSION
+ONE CONSOLIDATED UPDATE (PUBLIC-SAFE)
 
-This is an add-on, not a complete site replacement. It adds sector-wide public monitoring for Raw Materials Trend and Application Follow-up, without exposing the Nitto Bento customer list.
+Replace these three files in your existing repository:
+- index.html
+- scan.py
+- .github/workflows/radar.yml
 
-1. Upload public_market_topics.json and market_topics_scan.py to your repository root.
-2. In the existing .github/workflows/radar.yml, add the following step after the existing RSS and official press scan steps, before git add/commit:
-   - name: Monitor raw materials and application sectors
-     run: python market_topics_scan.py
-3. Keep data.json in the existing commit step. Commit and manually run Actions.
-4. In index.html, update the navigation labels and category routing to use Raw Materials Trend and Application Follow-up. This package does not overwrite your existing site, since that risks losing existing UI improvements.
+KEEP existing data.json, competitors.json, hygiene_competitors.json, Nitto100th.png and official_press_scan.py unchanged. Do not replace data.json: it contains your live history. The existing official press scanner continues to run as before.
 
-SECURITY: Your supplied Industrial and Hygiene customer names are potentially confidential customer-list information. DO NOT put them in the public GitHub repository, Pages site, public JSON, browser JavaScript, GitHub logs, or a public ZIP. Nitto's internal policies require appropriate classification and authorization before disclosure. For company-specific monitoring, use a private, IT-approved backend with encrypted configuration and access-controlled results. The public dashboard should show only public-source sector developments, with no labels implying a company is your customer.
+After committing, run Actions > Nitto Bento Market Radar Scan > Run workflow and check all job steps. Refresh your website.
 
-No paid AI. Headlines are discovery leads, not verified summaries. Dates come from source RSS when available; N/A otherwise. Historical coverage is not guaranteed.
+UI: Category menu, no New Entrants/Marketing Opportunities/PERSONAL, Istanbul Time, readable English dates, Total Entries and Latest Entries, Raw Materials Trend, Application Follow-up, no P1/P2/Bento badges or Impact/Action fields, chronological ordering.
+
+RSS: Industry topics expanded to raw materials (especially nonwoven), protective film, laser cutting, packaging tape and hygiene applications. Public articles without summaries are displayed without generic filler. Existing records are not deleted. Official press extraction remains a separate step in the same workflow.
+
+Limitations: This is not a full verified 3-4 sentence summary for every RSS item; sites may block article access. Existing RSS data can contain irrelevant historical entries. This version does not secretly embed or upload customer lists to public GitHub. Customer-specific website crawling is not implemented. Existing GitHub Pages remains public.
