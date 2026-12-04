@@ -44,6 +44,9 @@ for category,scope,query in feeds:
      date='N/A'
     if date!='N/A' and (date<START or date>now.date().isoformat()):continue
     source=(e.findtext('source') or 'Google News RSS').strip()
+    # Reject obvious unrelated matches from broad company names (e.g. 3M stock reports).
+    relevant_terms=('diaper','hygiene','fastening','adhesive','tape','film','nonwoven','incontinence','protective','laser cutting','polyethylene','naphtha','styrene','tariff','export','manufactur','investment','acquisition','partnership','webinar','trade fair')
+    if not any(term in title.lower() for term in relevant_terms):continue
     summary,summary_status=summarize(title,link,e.findtext('description') or '')
     record={'id':'RSS-'+hashlib.sha256(link.encode()).hexdigest()[:16],'category':category,'scope':scope,'priority':'P2' if category=='Competitors & New Entrants' else 'P3','title':title,'summary':summary,'summaryStatus':summary_status,'impact':'Potential relevance to Nitto Bento; confirm product overlap.','action':'Open the original source and verify the company, claim and business impact.','source':source,'date':date,'addedAt':now.isoformat(timespec='seconds'),'url':link,'type':'unverified'}
     existing.append(record);known.add(link);added+=1
@@ -52,12 +55,16 @@ for category,scope,query in feeds:
      if 5<len(candidate)<100 and not any(x['name'].casefold()==candidate.casefold() for x in competitors):
       competitors.append({'name':candidate,'market':'Unverified','country':'To verify','website':'','description':'Automatically detected potential entrant. Headline is not proof of direct competition.','segment':'Potential competitor','discoveryStatus':'Pending Verification','evidenceUrl':link,'discoveredOn':date});discovered+=1
   except Exception as ex:print('RSS warning',query[:35],str(ex)[:120])
+# Clean up stale generic text without replacing it with another generic message.
+for item in existing:
+ if item.get('type')=='unverified' and item.get('summary','').startswith(('Automatically collected headline','Automatically discovered news headline')):
+  item['summary']=''
 # Improve older RSS records gradually without altering publication dates.
 updated_summaries=0
 for item in existing:
  if updated_summaries>=10:break
  if item.get('type')!='unverified' or item.get('summaryStatus'):continue
- if item.get('summary','').startswith('Automatically collected headline') or item.get('summary','').startswith('Automatically discovered news headline'):
+ if not item.get('summary'):
   summary,status=summarize(item.get('title',''),item.get('url',''))
   item['summary']=summary;item['summaryStatus']=status;updated_summaries+=1
 if not success:raise SystemExit('No RSS feeds succeeded; existing files unchanged.')

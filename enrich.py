@@ -54,4 +54,4 @@ def summarize(title,url,rss_description=''):
  desc=clean(rss_description)
  if len(desc)>90 and desc.casefold()!=title.casefold() and not desc.casefold().startswith(title.casefold()):
   return desc,'RSS excerpt (not independently verified)'
- return 'Full article text could not be retrieved automatically. Open the source to read the report.','summary unavailable'
+ return '','summary unavailable'
