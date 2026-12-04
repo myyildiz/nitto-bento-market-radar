@@ -1,24 +1,78 @@
-"""Public RSS monitoring; no AI reasoning claim. Optional OPENAI_API_KEY enables AI classification."""
-import os,json,datetime,urllib.request,urllib.parse,xml.etree.ElementTree as ET, pathlib,re,hashlib
-P=pathlib.Path(__file__).parent; path=P/'data.json'; data=json.loads(path.read_text(encoding='utf-8')); existing=data['items']; seen={x['url'] for x in existing}
-feeds=[('Rakipler & Yeni Girişler','Bento','Novacel POLIFILM protective film competitor'),('Rakipler & Yeni Girişler','Bento','APLIX Lohmann Koester diaper fastening'),('Ürün & Uygulama','Bento','fiber laser protective film industrial tape innovation'),('Türkiye · İhracat & Teşvik','Bento','Türkiye ihracat yatırım teşvikleri'),('Türkiye · Enerji & Vergi','Bento','Türkiye elektrik sanayi tarifesi vergi Resmi Gazete'),('PE · Nafta · Stiren','Bento','polyethylene naphtha styrene monomer price'),('Küresel Ekonomi','Global','global manufacturing shipping petrochemical outlook'),('Webinar & Fuar','Bento','EuroBLECH EDANA trade fair webinar')]
-for category,scope,query in feeds:
- try:
-  url='https://news.google.com/rss/search?'+urllib.parse.urlencode({'q':query+' when:7d','hl':'en','gl':'US','ceid':'US:en'})
-  req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 NittoBentoRadar/1.0'})
-  xml=urllib.request.urlopen(req,timeout=20).read(); root=ET.fromstring(xml)
-  for item in root.findall('.//item')[:8]:
-   title=(item.findtext('title') or '').strip(); link=(item.findtext('link') or '').strip(); pub=item.findtext('pubDate') or ''
-   if not title or not link or link in seen:continue
-   try:date=datetime.datetime.strptime(pub[:25],'%a, %d %b %Y %H:%M:%S').strftime('%Y-%m-%d')
-   except ValueError:date=datetime.date.today().isoformat()
-   source=(item.findtext('source') or 'Google News RSS').strip(); pri='P2' if scope=='Bento' else 'P3'
-   existing.append(dict(id=hashlib.sha1(link.encode()).hexdigest()[:12],category=category,scope=scope,priority=pri,title=title,summary='Otomatik RSS başlık kaydı; içerik ve iş etkisi henüz editoryal olarak doğrulanmadı.',impact='Nitto Bento ürünleriyle bağlantı kontrol edilmeli.' if scope=='Bento' else 'Nitto Global açısından önem kontrol edilmeli.',action='Orijinal yayını aç, tarihi ve iddiayı doğrula.',source=source,date=date,url=link,type='unverified'))
-   seen.add(link)
- except Exception as e:print('Feed failed',category,str(e))
-# Avoid endlessly accumulating old RSS records.
-cutoff=(datetime.date.today()-datetime.timedelta(days=60)).isoformat()
-existing=[x for x in existing if x.get('type')!='unverified' or x.get('date','')>=cutoff]
-data['items']=existing;data['updated']=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC · RSS taraması (AI Think Deeper değildir)')
-path.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8')
-print('Records:',len(existing))
+"""Public RSS market news collection for Nitto Bento. No Copilot Think Deeper claim."""
+import datetime as dt
+import email.utils
+import hashlib
+import json
+import os
+from pathlib import Path
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+
+BASE = Path(__file__).resolve().parent
+DATA = BASE / 'data.json'
+if not DATA.exists():
+    raise SystemExit('data.json missing. Run this script in the repository root.')
+existing = json.loads(DATA.read_text(encoding='utf-8'))
+items = existing.get('items', [])
+known = {x.get('url') for x in items}
+now = dt.datetime.now(dt.timezone.utc)
+
+# Specific monitoring areas, Bento first. Google News RSS search results are
+# discovery leads, not verified research or evidence of a confirmed event.
+searches = [
+ ('Competitors & New Entrants','Bento','Novacel POLIFILM ORAFOL protective film investment launch'),
+ ('Competitors & New Entrants','Bento','APLIX Lohmann Koester diaper fastening new product'),
+ ('Products & Applications','Bento','fiber laser cutting surface protection film industrial tapes'),
+ ('Products & Applications','Bento','diaper closure tape landing zone hygiene innovation'),
+ ('Türkiye · Exports & Incentives','Bento','Turkey export investment incentive manufacturing'),
+ ('Türkiye · Energy & Tax','Bento','Turkey industrial electricity tariffs tax customs regulation'),
+ ('PE · Naphtha · Styrene','Bento','polyethylene naphtha styrene monomer price Europe'),
+ ('Global Economy','Global','global manufacturing petrochemicals freight demand outlook'),
+ ('Webinars & Trade Fairs','Bento','EuroBLECH EDANA trade fair webinar hygiene film'),
+]
+added = 0
+success = 0
+for category, scope, query in searches:
+    try:
+        rss = 'https://news.google.com/rss/search?' + urllib.parse.urlencode({
+            'q': query + ' when:7d', 'hl': 'en-US', 'gl': 'US', 'ceid': 'US:en'})
+        request = urllib.request.Request(rss, headers={'User-Agent':'Mozilla/5.0'})
+        with urllib.request.urlopen(request, timeout=25) as response:
+            feed = ET.fromstring(response.read())
+        success += 1
+        for entry in feed.findall('./channel/item')[:12]:
+            title = (entry.findtext('title') or '').strip()
+            link = (entry.findtext('link') or '').strip()
+            source = (entry.findtext('source') or 'Google News RSS').strip()
+            if not title or not link or link in known:
+                continue
+            raw_date = entry.findtext('pubDate') or ''
+            try:
+                published = email.utils.parsedate_to_datetime(raw_date).date().isoformat()
+            except (TypeError, ValueError, OverflowError):
+                published = now.date().isoformat()
+            items.append({
+                'id': 'RSS-' + hashlib.sha256(link.encode()).hexdigest()[:16],
+                'category': category, 'scope': scope,
+                'priority': 'P2' if scope == 'Bento' else 'P3',
+                'title': title,
+                'summary': 'Automatically discovered news headline. The article and its claims have not yet been independently verified.',
+                'impact': 'Potential relevance to Nitto Bento.' if scope == 'Bento' else 'Potential relevance to Nitto Global.',
+                'action': 'Open the source, verify the publication date and claims, and assess business relevance.',
+                'source': source, 'date': published, 'url': link,
+                'type': 'unverified',
+            })
+            known.add(link)
+            added += 1
+    except Exception as exc:
+        print(f'Feed error: {category}: {exc}')
+if not success:
+    raise SystemExit('All RSS requests failed; keeping existing data.json unchanged.')
+# Retain the baseline and a 60-day rolling RSS window.
+cutoff = (now.date() - dt.timedelta(days=60)).isoformat()
+items = [item for item in items if item.get('type') != 'unverified' or item.get('date','') >= cutoff]
+existing['items'] = items
+existing['updated'] = now.strftime('%Y-%m-%d %H:%M UTC | Automated RSS scan (not Think Deeper)')
+DATA.write_text(json.dumps(existing, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+print(f'RSS sources successful: {success}/{len(searches)}; new headlines: {added}; total: {len(items)}')
