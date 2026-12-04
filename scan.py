@@ -18,6 +18,9 @@ for q in ['new diaper fastening tape manufacturer launch','new hygiene hook loop
  feeds.append(('Competitors & New Entrants','Bento',q))
 now=dt.datetime.now(dt.timezone.utc); added=0; success=0; discovered=0
 START='2026-10-01'
+for item in existing:
+ if item.get('date')=='N/A' and not item.get('addedAt'):
+  item['addedAt']=now.isoformat(timespec='seconds') # first migration scan, not original ingestion date
 # Backfill remains enabled until at least one historical feed succeeds.
 backfill=not records.get('historicalBackfillCompleted',False)
 historical_success=0
@@ -40,7 +43,7 @@ for category,scope,query in feeds:
      date='N/A'
     if date!='N/A' and (date<START or date>now.date().isoformat()):continue
     source=(e.findtext('source') or 'Google News RSS').strip()
-    record={'id':'RSS-'+hashlib.sha256(link.encode()).hexdigest()[:16],'category':category,'scope':scope,'priority':'P2' if category=='Competitors & New Entrants' else 'P3','title':title,'summary':'Automatically collected headline; publication claims are not independently verified.','impact':'Potential relevance to Nitto Bento; confirm product overlap.','action':'Open the original source and verify the company, claim and business impact.','source':source,'date':date,'url':link,'type':'unverified'}
+    record={'id':'RSS-'+hashlib.sha256(link.encode()).hexdigest()[:16],'category':category,'scope':scope,'priority':'P2' if category=='Competitors & New Entrants' else 'P3','title':title,'summary':'Automatically collected headline; publication claims are not independently verified.','impact':'Potential relevance to Nitto Bento; confirm product overlap.','action':'Open the original source and verify the company, claim and business impact.','source':source,'date':date,'addedAt':now.isoformat(timespec='seconds'),'url':link,'type':'unverified'}
     existing.append(record);known.add(link);added+=1
     if query.startswith('new ') and re.search(r'\b(new|launches|enters|opens|establishes)\b',title,re.I) and re.search(r'\b(manufacturer|supplier|producer|company)\b',title,re.I):
      candidate=title.split(' - ')[0].split(' | ')[0].strip()
