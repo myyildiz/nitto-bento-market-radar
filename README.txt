@@ -1,14 +1,14 @@
-NITTO BENTO - ALL COMPETITOR PRESS MONITORING
+PUBLIC-SAFE MARKET RADAR EXTENSION
 
-ONE-TIME CHANGE:
-1. Upload official_press_scan.py to your GitHub repository root.
-2. Replace .github/workflows/radar.yml with the version in this package (GitHub file editor).
-3. Keep index.html, scan.py, competitors.json, data.json, logo, and other existing files unchanged.
-4. Commit, then Actions > Nitto Bento Market Radar Scan > Run workflow.
-5. Inspect the job logs and the newly generated press_scan_status.json for each company.
+This is an add-on, not a complete site replacement. It adds sector-wide public monitoring for Raw Materials Trend and Application Follow-up, without exposing the Nitto Bento customer list.
 
-The new step loops over EVERY company in competitors.json. For known official press archives, it visits them directly. For other companies with a supplied website, it attempts to find News/Press links from their homepages. If none are found, it records that limitation rather than fabricating a URL. Existing RSS search still covers these companies. It never marks a company as verified merely because a URL was supplied.
+1. Upload public_market_topics.json and market_topics_scan.py to your repository root.
+2. In the existing .github/workflows/radar.yml, add the following step after the existing RSS and official press scan steps, before git add/commit:
+   - name: Monitor raw materials and application sectors
+     run: python market_topics_scan.py
+3. Keep data.json in the existing commit step. Commit and manually run Actions.
+4. In index.html, update the navigation labels and category routing to use Raw Materials Trend and Application Follow-up. This package does not overwrite your existing site, since that risks losing existing UI improvements.
 
-Known official archive mappings: POLIFILM, Novacel, APLIX, Lohmann-koester, Avery Dennison, 3M, ORAFOL, tesa, Velcro Companies, Scapa. Other companies receive automatic discovery attempts.
+SECURITY: Your supplied Industrial and Hygiene customer names are potentially confidential customer-list information. DO NOT put them in the public GitHub repository, Pages site, public JSON, browser JavaScript, GitHub logs, or a public ZIP. Nitto's internal policies require appropriate classification and authorization before disclosure. For company-specific monitoring, use a private, IT-approved backend with encrypted configuration and access-controlled results. The public dashboard should show only public-source sector developments, with no labels implying a company is your customer.
 
-This is an automated extraction, not a guarantee of exhaustive coverage. JavaScript-only sites, blocked pages, and undated articles may not be ingested. Summaries are selected source sentences, not AI-written editorial summaries. Publication date is N/A if not found. Historical start: 2026-01-01. GitHub Pages is public. No OpenAI API is used.
+No paid AI. Headlines are discovery leads, not verified summaries. Dates come from source RSS when available; N/A otherwise. Historical coverage is not guaranteed.
