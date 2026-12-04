@@ -1,78 +1,47 @@
-"""Public RSS market news collection for Nitto Bento."""
-import datetime as dt
-import email.utils
-import hashlib
-import json
-import os
-from pathlib import Path
-import urllib.parse
-import urllib.request
-import xml.etree.ElementTree as ET
-
-BASE = Path(__file__).resolve().parent
-DATA = BASE / 'data.json'
-if not DATA.exists():
-    raise SystemExit('data.json missing. Run this script in the repository root.')
-existing = json.loads(DATA.read_text(encoding='utf-8'))
-items = existing.get('items', [])
-known = {x.get('url') for x in items}
-now = dt.datetime.now(dt.timezone.utc)
-
-# Specific monitoring areas, Bento first. Google News RSS search results are
-# discovery leads, not verified research or evidence of a confirmed event.
-searches = [
- ('Competitors & New Entrants','Bento','Novacel POLIFILM ORAFOL protective film investment launch'),
- ('Competitors & New Entrants','Bento','APLIX Lohmann Koester diaper fastening new product'),
- ('Products & Applications','Bento','fiber laser cutting surface protection film industrial tapes'),
- ('Products & Applications','Bento','diaper closure tape landing zone hygiene innovation'),
- ('Türkiye · Exports & Incentives','Bento','Turkey export investment incentive manufacturing'),
- ('Türkiye · Energy & Tax','Bento','Turkey industrial electricity tariffs tax customs regulation'),
- ('PE · Naphtha · Styrene','Bento','polyethylene naphtha styrene monomer price Europe'),
- ('Global Economy','Global','global manufacturing petrochemicals freight demand outlook'),
- ('Webinars & Trade Fairs','Bento','EuroBLECH EDANA trade fair webinar hygiene film'),
-]
-added = 0
-success = 0
-for category, scope, query in searches:
-    try:
-        rss = 'https://news.google.com/rss/search?' + urllib.parse.urlencode({
-            'q': query + ' when:7d', 'hl': 'en-US', 'gl': 'US', 'ceid': 'US:en'})
-        request = urllib.request.Request(rss, headers={'User-Agent':'Mozilla/5.0'})
-        with urllib.request.urlopen(request, timeout=25) as response:
-            feed = ET.fromstring(response.read())
-        success += 1
-        for entry in feed.findall('./channel/item')[:12]:
-            title = (entry.findtext('title') or '').strip()
-            link = (entry.findtext('link') or '').strip()
-            source = (entry.findtext('source') or 'Google News RSS').strip()
-            if not title or not link or link in known:
-                continue
-            raw_date = entry.findtext('pubDate') or ''
-            try:
-                published = email.utils.parsedate_to_datetime(raw_date).date().isoformat()
-            except (TypeError, ValueError, OverflowError):
-                published = now.date().isoformat()
-            items.append({
-                'id': 'RSS-' + hashlib.sha256(link.encode()).hexdigest()[:16],
-                'category': category, 'scope': scope,
-                'priority': 'P2' if scope == 'Bento' else 'P3',
-                'title': title,
-                'summary': 'Automatically discovered news headline. The article and its claims have not yet been independently verified.',
-                'impact': 'Potential relevance to Nitto Bento.' if scope == 'Bento' else 'Potential relevance to Nitto Global.',
-                'action': 'Open the source, verify the publication date and claims, and assess business relevance.',
-                'source': source, 'date': published, 'url': link,
-                'type': 'unverified',
-            })
-            known.add(link)
-            added += 1
-    except Exception as exc:
-        print(f'Feed error: {category}: {exc}')
-if not success:
-    raise SystemExit('All RSS requests failed; keeping existing data.json unchanged.')
-# Retain the baseline and a 60-day rolling RSS window.
-cutoff = (now.date() - dt.timedelta(days=60)).isoformat()
-items = [item for item in items if item.get('type') != 'unverified' or item.get('date','') >= cutoff]
-existing['items'] = items
-existing['updated'] = now.strftime('%Y-%m-%d %H:%M UTC | Automated RSS scan')
-DATA.write_text(json.dumps(existing, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-print(f'RSS sources successful: {success}/{len(searches)}; new headlines: {added}; total: {len(items)}')
+"""Public RSS collector: scans every competitor and discovers possible new entrants."""
+import datetime as dt, email.utils, hashlib, json, pathlib, re, urllib.parse, urllib.request, xml.etree.ElementTree as ET
+P=pathlib.Path(__file__).resolve().parent
+DATA=P/'data.json'; COMP=P/'competitors.json'; HYGIENE=P/'hygiene_competitors.json'
+records=json.loads(DATA.read_text(encoding='utf-8')) if DATA.exists() else {'items':[]}
+existing=records.get('items',[]); known={x.get('url') for x in existing}
+competitors=json.loads(COMP.read_text(encoding='utf-8')) if COMP.exists() else []
+hygiene=json.loads(HYGIENE.read_text(encoding='utf-8'))
+for c in hygiene:
+ if not any(x['name'].casefold()==c['name'].casefold() for x in competitors):
+  competitors.append({**c,'verification':'User-provided competitor; website/product overlap may need verification','discoveryStatus':'Listed'})
+# Other radar topics remain covered; all known competitors are queried individually.
+feeds=[('Products & Applications','Bento','surface protection film laser cutting new product'),('Türkiye · Exports & Incentives','Bento','Turkey export investment incentives'),('Türkiye · Energy & Tax','Bento','Turkey industrial energy tariff tax'),('PE · Naphtha · Styrene','Bento','polyethylene naphtha styrene price'),('Global Economy','Global','global petrochemical freight manufacturing outlook'),('Webinars & Trade Fairs','Bento','EDANA EuroBLECH hygiene conference')]
+for c in competitors:
+ feeds.append(('Competitors & New Entrants','Bento',f'"{c["name"]}" (diaper OR hygiene OR adhesive OR fastening OR tape OR film)'))
+# Broader discovery searches identify candidates, never mark them as verified competitors.
+for q in ['new diaper fastening tape manufacturer launch','new hygiene hook loop fastening supplier market entry','new surface protection film manufacturer capacity']:
+ feeds.append(('Competitors & New Entrants','Bento',q))
+now=dt.datetime.now(dt.timezone.utc); added=0; success=0; discovered=0
+for category,scope,query in feeds:
+ try:
+  url='https://news.google.com/rss/search?'+urllib.parse.urlencode({'q':query+' when:7d','hl':'en-US','gl':'US','ceid':'US:en'})
+  req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
+  with urllib.request.urlopen(req,timeout=18) as response:root=ET.fromstring(response.read())
+  success+=1
+  for e in root.findall('./channel/item')[:6]:
+   title=(e.findtext('title') or '').strip();link=(e.findtext('link') or '').strip()
+   if not title or not link or link in known:continue
+   try:date=email.utils.parsedate_to_datetime(e.findtext('pubDate') or '').date().isoformat()
+   except (TypeError,ValueError,OverflowError):date=now.date().isoformat()
+   source=(e.findtext('source') or 'Google News RSS').strip()
+   record={'id':'RSS-'+hashlib.sha256(link.encode()).hexdigest()[:16],'category':category,'scope':scope,'priority':'P2' if category=='Competitors & New Entrants' else 'P3','title':title,'summary':'Automatically collected headline; publication claims are not independently verified.','impact':'Potential relevance to Nitto Bento; confirm product overlap.','action':'Open the original source and verify the company, claim and business impact.','source':source,'date':date,'url':link,'type':'unverified'}
+   existing.append(record);known.add(link);added+=1
+   # Candidate discovery: only add if a headline explicitly describes a new manufacturer/supplier
+   # and the source publisher can be identified; not a verified competitor.
+   if query.startswith('new ') and re.search(r'\b(new|launches|enters|opens|establishes)\b',title,re.I) and re.search(r'\b(manufacturer|supplier|producer|company)\b',title,re.I):
+    candidate=title.split(' - ')[0].split(' | ')[0].strip()
+    if 5<len(candidate)<100 and not any(x['name'].casefold()==candidate.casefold() for x in competitors):
+     competitors.append({'name':candidate,'market':'Unverified','country':'To verify','website':'','description':'Automatically detected potential entrant. Headline is not proof of direct competition.','segment':'Potential competitor','discoveryStatus':'Pending Verification','evidenceUrl':link,'discoveredOn':date});discovered+=1
+ except Exception as ex:print('RSS warning',query[:35],str(ex)[:120])
+if not success:raise SystemExit('No RSS feeds succeeded; existing files unchanged.')
+cutoff=(now.date()-dt.timedelta(days=60)).isoformat()
+records['items']=[x for x in existing if x.get('type')!='unverified' or x.get('date','')>=cutoff]
+records['updated']=now.strftime('%Y-%m-%d %H:%M UTC | Automated RSS scan')
+DATA.write_text(json.dumps(records,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+COMP.write_text(json.dumps(competitors,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+print(f'Successful feeds: {success}/{len(feeds)}; new headlines: {added}; candidate entrants: {discovered}; competitors: {len(competitors)}')

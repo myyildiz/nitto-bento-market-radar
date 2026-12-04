@@ -1,0 +1,222 @@
+[
+  {
+    "id": 1,
+    "name": "Lohmann-koester",
+    "market": "Global",
+    "country": "Germany",
+    "website": "https://lohmann-koester.com",
+    "description": "Mechanical and adhesive diaper closure systems; elastic side panels.",
+    "status": "Provided website, verify before relying on it",
+    "segment": "Hygiene Fastening"
+  },
+  {
+    "id": 2,
+    "name": "Avery Dennison",
+    "market": "Global",
+    "country": "USA",
+    "website": "https://averydennison.com",
+    "description": "Pressure-sensitive adhesive tapes and personal-care materials.",
+    "status": "Provided website, verify before relying on it",
+    "segment": "Hygiene Fastening"
+  },
+  {
+    "id": 3,
+    "name": "3M",
+    "market": "Global",
+    "country": "USA",
+    "website": "https://www.3m.com/",
+    "description": "Industrial adhesives, tapes and reclosable fastening technologies.",
+    "status": "Provided website, verify before relying on it",
+    "segment": "Hygiene Fastening"
+  },
+  {
+    "id": 4,
+    "name": "Tigil / Magis",
+    "market": "Global",
+    "country": "Italy",
+    "website": "https://tigiltape.it",
+    "description": "Diaper fastening and closure tape solutions.",
+    "status": "Provided website, verify before relying on it",
+    "segment": "Hygiene Fastening"
+  },
+  {
+    "id": 5,
+    "name": "Korozo / Sareks",
+    "market": "Türkiye",
+    "country": "Türkiye",
+    "website": "",
+    "description": "Hygiene fastening and related flexible material competitor; website to verify.",
+    "status": "Website to verify",
+    "segment": "Hygiene Fastening"
+  },
+  {
+    "id": 6,
+    "name": "SUNREE",
+    "market": "Global",
+    "country": "China",
+    "website": "https://sunreehygiene.com",
+    "description": "Hygiene fastening materials; product portfolio to verify.",
+    "status": "Provided website, verify before relying on it",
+    "segment": "Hygiene Fastening"
+  },
+  {
+    "id": 7,
+    "name": "VANTEC New Materials",
+    "market": "Global",
+    "country": "China",
+    "website": "https://vantecpro.com",
+    "description": "Hygiene and adhesive materials; product portfolio to verify.",
+    "status": "Provided website, verify before relying on it",
+    "segment": "Hygiene Fastening"
+  },
+  {
+    "id": 8,
+    "name": "Parafix",
+    "market": "Global",
+    "country": "Brazil",
+    "website": "",
+    "description": "Adhesive diaper closure tapes; Brazilian company identity and APLIX relationship require verification.",
+    "status": "Website to verify",
+    "segment": "Hygiene Fastening"
+  },
+  {
+    "id": 9,
+    "name": "Atika System",
+    "market": "Global",
+    "country": "France",
+    "website": "https://atikasystem.com",
+    "description": "Adhesive and mechanical closure systems for hygiene applications.",
+    "status": "Provided website, verify before relying on it",
+    "segment": "Hygiene Fastening"
+  },
+  {
+    "id": 10,
+    "name": "Jinjiang Ruide Adhesive Products",
+    "market": "Global",
+    "country": "China",
+    "website": "",
+    "description": "Adhesive hygiene materials; official website to verify.",
+    "status": "Website to verify",
+    "segment": "Hygiene Fastening"
+  },
+  {
+    "id": 11,
+    "name": "Quanzhou Welldone",
+    "market": "Global",
+    "country": "China",
+    "website": "https://cnwelldone.net",
+    "description": "Hygiene fastening materials; product portfolio to verify.",
+    "status": "Provided website, verify before relying on it",
+    "segment": "Hygiene Fastening"
+  },
+  {
+    "id": 12,
+    "name": "APLIX",
+    "market": "Global",
+    "country": "France",
+    "website": "https://aplix.com",
+    "description": "Hook-and-loop fastening for diapers and adult care.",
+    "status": "Provided website, verify before relying on it",
+    "segment": "Hygiene Fastening"
+  },
+  {
+    "id": 13,
+    "name": "Favourite Fruit Preservation",
+    "market": "Global",
+    "country": "India",
+    "website": "",
+    "description": "Supplier listing on IndiaMART; hygiene relevance to verify.",
+    "status": "Website to verify",
+    "segment": "Hygiene Fastening"
+  },
+  {
+    "id": 14,
+    "name": "Quanzhou Huanuo Nonwoven",
+    "market": "Global",
+    "country": "China",
+    "website": "",
+    "description": "Nonwoven materials; Alibaba listing to verify.",
+    "status": "Website to verify",
+    "segment": "Hygiene Fastening"
+  },
+  {
+    "id": 15,
+    "name": "Quanzhou Lonsun Corporation",
+    "market": "Global",
+    "country": "China",
+    "website": "https://toplonsun.com",
+    "description": "Hygiene components; product portfolio to verify.",
+    "status": "Provided website, verify before relying on it",
+    "segment": "Hygiene Fastening"
+  },
+  {
+    "id": 16,
+    "name": "Quanzhou Niso Industry",
+    "market": "Global",
+    "country": "China",
+    "website": "https://qzniso.com",
+    "description": "Hygiene materials; product portfolio to verify.",
+    "status": "Provided website, verify before relying on it",
+    "segment": "Hygiene Fastening"
+  },
+  {
+    "id": 17,
+    "name": "Quanzhou Xingyuan Supply Chain",
+    "market": "Global",
+    "country": "China",
+    "website": "",
+    "description": "Supplier listing on Made-in-China; details to verify.",
+    "status": "Website to verify",
+    "segment": "Hygiene Fastening"
+  },
+  {
+    "id": 18,
+    "name": "Fujian Tonggang Industries",
+    "market": "Global",
+    "country": "China",
+    "website": "https://fjtonggang.com",
+    "description": "Hygiene components; product portfolio to verify.",
+    "status": "Provided website, verify before relying on it",
+    "segment": "Hygiene Fastening"
+  },
+  {
+    "id": 19,
+    "name": "Quanzhou Focus Sanitary Products",
+    "market": "Global",
+    "country": "China",
+    "website": "",
+    "description": "Hygiene materials; Alibaba listing to verify.",
+    "status": "Website to verify",
+    "segment": "Hygiene Fastening"
+  },
+  {
+    "id": 20,
+    "name": "Jiangmen Baoguan Adhesive Material",
+    "market": "Global",
+    "country": "China",
+    "website": "https://bgtape.com",
+    "description": "Adhesive materials and tape products.",
+    "status": "Provided website, verify before relying on it",
+    "segment": "Hygiene Fastening"
+  },
+  {
+    "id": 21,
+    "name": "Renk Hygiene (Renksan)",
+    "market": "Türkiye / Global",
+    "country": "Türkiye",
+    "website": "",
+    "description": "Hygiene materials; official website to verify.",
+    "status": "Website to verify",
+    "segment": "Hygiene Fastening"
+  },
+  {
+    "id": 22,
+    "name": "Velcro Companies",
+    "market": "Global",
+    "country": "USA",
+    "website": "https://velcro.com",
+    "description": "Soft hook-and-loop fasteners for baby, adult and feminine care.",
+    "status": "Provided website, verify before relying on it",
+    "segment": "Hygiene Fastening"
+  }
+]
