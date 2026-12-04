@@ -1,16 +1,10 @@
-ONE CONSOLIDATED UPDATE (PUBLIC-SAFE)
+NITTO BENTO RADAR - PREPARED UPDATE
 
-Replace these three files in your existing repository:
-- index.html
-- scan.py
-- .github/workflows/radar.yml
+Replace scan.py and .github/workflows/radar.yml, and upload customer_sites_scan.py.
+Keep current index.html, data.json, competitors.json, and Nitto100th.png unchanged.
 
-KEEP existing data.json, competitors.json, hygiene_competitors.json, Nitto100th.png and official_press_scan.py unchanged. Do not replace data.json: it contains your live history. The existing official press scanner continues to run as before.
+Optional: In GitHub Settings > Secrets and variables > Actions, create CUSTOMER_SITES_JSON with JSON array of {name,url,sector} objects. Never put the list in the public repository. Verify all official URLs and get internal security approval first. Without the secret, customer-site scanning skips. The workflow still searches sector and competitor news.
 
-After committing, run Actions > Nitto Bento Market Radar Scan > Run workflow and check all job steps. Refresh your website.
+WARNING: Public article titles/URLs may reveal the monitored company set indirectly. Official pages may block automated access. This is a best-effort extractor, not a guarantee of all news or 3-4 sentences per item. Missing publication dates are N/A. No OpenAI service.
 
-UI: Category menu, no New Entrants/Marketing Opportunities/PERSONAL, Istanbul Time, readable English dates, Total Entries and Latest Entries, Raw Materials Trend, Application Follow-up, no P1/P2/Bento badges or Impact/Action fields, chronological ordering.
-
-RSS: Industry topics expanded to raw materials (especially nonwoven), protective film, laser cutting, packaging tape and hygiene applications. Public articles without summaries are displayed without generic filler. Existing records are not deleted. Official press extraction remains a separate step in the same workflow.
-
-Limitations: This is not a full verified 3-4 sentence summary for every RSS item; sites may block article access. Existing RSS data can contain irrelevant historical entries. This version does not secretly embed or upload customer lists to public GitHub. Customer-specific website crawling is not implemented. Existing GitHub Pages remains public.
+GitHub Pages is public. After committing, run Actions > Nitto Bento Market Radar Scan > Run workflow, check the logs, and refresh the site. No deployment has been made from this environment.
