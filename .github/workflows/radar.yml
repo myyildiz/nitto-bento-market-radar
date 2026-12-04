@@ -17,13 +17,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Search RSS and all known competitors
+      - name: Search competitors and market topics
         run: python scan.py
-      - name: Check every competitor's official press and news pages
+      - name: Scan official competitor press pages
         run: python official_press_scan.py
-      - name: Save results and source status
+      - name: Save results
         run: |
           git config user.name market-radar-bot
           git config user.email market-radar-bot@users.noreply.github.com
-          git add data.json competitors.json press_scan_status.json
-          git diff --cached --quiet || (git commit -m 'Refresh competitor press and market news' && git push)
+          git add data.json
+          if test -f competitors.json; then git add competitors.json; fi
+          if test -f press_scan_status.json; then git add press_scan_status.json; fi
+          git diff --cached --quiet || (git commit -m 'Refresh market radar' && git push)
