@@ -1,10 +1,16 @@
-NITTO BENTO RADAR - PREPARED UPDATE
+NITTO BENTO RADAR - APPLICATION QUALITY FIX
 
-Replace scan.py and .github/workflows/radar.yml, and upload customer_sites_scan.py.
-Keep current index.html, data.json, competitors.json, and Nitto100th.png unchanged.
+Files prepared: application_scan.py, application_filter.js, .github/workflows/radar.yml.
 
-Optional: In GitHub Settings > Secrets and variables > Actions, create CUSTOMER_SITES_JSON with JSON array of {name,url,sector} objects. Never put the list in the public repository. Verify all official URLs and get internal security approval first. Without the secret, customer-site scanning skips. The workflow still searches sector and competitor news.
+1. Upload application_scan.py and application_filter.js to the repository root.
+2. In index.html, add <script src="application_filter.js"></script> BEFORE the existing inline <script> block.
+3. In the existing index.html `render()` function, after `let rows=items.filter(...)` for news and BEFORE `rows.sort(...)`, add:
+   if(active==='Application Follow-up') rows=rows.filter(window.radarApplicationRelevant);
+   This hides IPO, stock-market and unrelated consumer reviews from the Application Follow-up page. It does not delete existing data.json history.
+4. Replace .github/workflows/radar.yml with the version in this package. Preserve current scan.py and official_press_scan.py.
+5. Set GitHub Actions secret CUSTOMER_SITES_JSON as an approved JSON array of {name,url,sector}, with sector Industrial or Hygiene. Example format:
+   [{"name":"Example","url":"https://example.com/","sector":"Hygiene"}]
+   DO NOT put real customer names or URLs in any public GitHub file. The example is not real customer data.
+6. Commit, run Actions > Nitto Bento Market Radar Scan > Run workflow and inspect 'Scan application companies official websites'.
 
-WARNING: Public article titles/URLs may reveal the monitored company set indirectly. Official pages may block automated access. This is a best-effort extractor, not a guarantee of all news or 3-4 sentences per item. Missing publication dates are N/A. No OpenAI service.
-
-GitHub Pages is public. After committing, run Actions > Nitto Bento Market Radar Scan > Run workflow, check the logs, and refresh the site. No deployment has been made from this environment.
+CRITICAL: The supplied company list has not been loaded into the secret by this package, so full customer coverage is NOT active until configured. Some websites cannot be crawled automatically, and article summaries may be unavailable. The public dashboard can reveal selected public company news; obtain Nitto IT/security approval before using sensitive company relationships in GitHub Actions secrets. This code has only been syntax-checked, not live-tested against all company websites. No OpenAI service is used.
