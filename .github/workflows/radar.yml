@@ -11,7 +11,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,9 +19,9 @@ jobs:
           python-version: '3.12'
       - name: Search RSS and competitors
         run: python scan.py
-      - name: Check competitor press pages
+      - name: Scan competitor official press
         run: python official_press_scan.py
-      - name: Scan application companies official websites
+      - name: Scan all configured application websites
         env:
           CUSTOMER_SITES_JSON: ${{ secrets.CUSTOMER_SITES_JSON }}
         run: python application_scan.py
