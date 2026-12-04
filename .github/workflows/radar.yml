@@ -11,16 +11,20 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python scan.py
-      - name: Save results
+      - name: Search RSS and known competitors
+        run: python scan.py
+      - name: Scan official competitor news and press pages
+        run: python official_scan.py
+      - name: Save public news
         run: |
           git config user.name market-radar-bot
           git config user.email market-radar-bot@users.noreply.github.com
-          git add data.json competitors.json
-          git diff --cached --quiet || (git commit -m 'Update competitor directory and news' && git push)
+          git add data.json
+          if test -f competitors.json; then git add competitors.json; fi
+          git diff --cached --quiet || (git commit -m 'Refresh official competitor press and RSS news' && git push)
