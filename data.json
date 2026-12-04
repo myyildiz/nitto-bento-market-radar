@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04 12:10 UTC | Automated RSS scan",
+  "updated": "2026-12-04 12:17 UTC | Automated RSS scan",
   "items": [
     {
       "id": "R001",
@@ -2505,6 +2505,20 @@
       "source": "openPR.com",
       "date": "2026-12-01",
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPQ0JYd1BUU0UwVWkwNVBUX2pwd0FxVjF2MWw0WFlZQXJwMHk4OVhzLUx1MExDUjFINkcwU0hReHBQYld0ZGxjcE9zSlFwM2Q3R1d0ZnptUDRSQXAzeVJRRGZ5blUyc1ZZYm9wZXgyTXFxcGw2eHFLVkw4UHRVeWtNeVFydEJnMV9iSnZfYVBIOW1ZemRMT2hUZGlBbw?oc=5",
+      "type": "unverified"
+    },
+    {
+      "id": "RSS-2ae3f92d3cc32536",
+      "category": "Competitors & New Entrants",
+      "scope": "Bento",
+      "priority": "P2",
+      "title": "Avery Dennison Corporation (AVY) Stock Forecasts - Yahoo! Finance Canada",
+      "summary": "Automatically collected headline; publication claims are not independently verified.",
+      "impact": "Potential relevance to Nitto Bento; confirm product overlap.",
+      "action": "Open the original source and verify the company, claim and business impact.",
+      "source": "Yahoo! Finance Canada",
+      "date": "2026-12-01",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQNklJYk5mTEV2bkZSQi0tUUtGcmx2Vng2VjdGWFlxQkFQWVoxOXpFWk5hSHg3S093akZ1djFQam9qTmhZTzRuOUpmeTVtbF9xYzRFeDJIMWtsdW1kM3owS0JCbHBqeXBENGZFU2NNNkxYOWhPMUJyYnZjdjhnR203Yk0zaW1CWGVZbWE0eQ?oc=5",
       "type": "unverified"
     }
   ],
