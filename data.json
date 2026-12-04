@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04 12:17 UTC | Automated RSS scan",
+  "updated": "2026-12-04 12:20 UTC | Automated RSS scan",
   "items": [
     {
       "id": "R001",
@@ -2519,6 +2519,21 @@
       "source": "Yahoo! Finance Canada",
       "date": "2026-12-01",
       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQNklJYk5mTEV2bkZSQi0tUUtGcmx2Vng2VjdGWFlxQkFQWVoxOXpFWk5hSHg3S093akZ1djFQam9qTmhZTzRuOUpmeTVtbF9xYzRFeDJIMWtsdW1kM3owS0JCbHBqeXBENGZFU2NNNkxYOWhPMUJyYnZjdjhnR203Yk0zaW1CWGVZbWE0eQ?oc=5",
+      "type": "unverified"
+    },
+    {
+      "id": "RSS-99ac239336bf5150",
+      "category": "Competitors & New Entrants",
+      "scope": "Bento",
+      "priority": "P2",
+      "title": "Software company launches tools to streamline signage production - SignLink",
+      "summary": "Automatically collected headline; publication claims are not independently verified.",
+      "impact": "Potential relevance to Nitto Bento; confirm product overlap.",
+      "action": "Open the original source and verify the company, claim and business impact.",
+      "source": "SignLink",
+      "date": "2026-12-01",
+      "addedAt": "2026-12-04T12:20:19+00:00",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPV1VmZUZic2xBMnBQZWdCNmk3N2xuNWFVYzB5MmNDVzc0WWZqX2huc09wZEc3eGoxYVdYclpsbzhrbmFPdjdaRGd0dWZkdmhMTjhBYzVlOTVJdXExR01DYk5sNUt5Wm5Tem9TN0cxTFh5alBWYnIzY3BpSGdMTHBCUFBMZUtQbjlaYnd4em9FeE9hTG51UTdEYU9RVHNTUQ?oc=5",
       "type": "unverified"
     }
   ],
