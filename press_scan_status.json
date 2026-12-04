@@ -1,0 +1,259 @@
+{
+  "updated": "2026-12-04T16:13:51.102361+00:00",
+  "companies": [
+    {
+      "company": "Lohmann-koester",
+      "officialWebsite": "https://lohmann-koester.com",
+      "archives": [
+        "https://www.lohmann-koester.com/en/news__874/"
+      ],
+      "status": "Archive found; automated extraction incomplete",
+      "articlesAdded": 0,
+      "errors": [
+        "HTTP Error 404: Not Found"
+      ]
+    },
+    {
+      "company": "Avery Dennison",
+      "officialWebsite": "https://averydennison.com",
+      "archives": [
+        "https://tapes.averydennison.com/na/en/home/insights/news.html",
+        "https://www.averydennison.com/en/home/news/press-releases.html"
+      ],
+      "status": "Checked",
+      "articlesAdded": 56,
+      "errors": [
+        "HTTP Error 403: Forbidden"
+      ]
+    },
+    {
+      "company": "3M",
+      "officialWebsite": "https://www.3m.com/",
+      "archives": [
+        "https://news.3m.com/press-releases"
+      ],
+      "status": "Archive found; automated extraction incomplete",
+      "articlesAdded": 0,
+      "errors": [
+        "HTTP Error 403: Forbidden"
+      ]
+    },
+    {
+      "company": "Tigil / Magis",
+      "officialWebsite": "https://tigiltape.it",
+      "archives": [],
+      "status": "No verified press archive; existing RSS coverage continues",
+      "articlesAdded": 0,
+      "errors": []
+    },
+    {
+      "company": "Korozo / Sareks",
+      "officialWebsite": "",
+      "archives": [],
+      "status": "No verified press archive; existing RSS coverage continues",
+      "articlesAdded": 0,
+      "errors": []
+    },
+    {
+      "company": "SUNREE",
+      "officialWebsite": "https://sunreehygiene.com",
+      "archives": [
+        "https://sunreehygiene.com/insight/"
+      ],
+      "status": "Checked",
+      "articlesAdded": 0,
+      "errors": []
+    },
+    {
+      "company": "VANTEC New Materials",
+      "officialWebsite": "https://vantecpro.com",
+      "archives": [
+        "https://vantecpro.com/blog/index.html"
+      ],
+      "status": "Checked",
+      "articlesAdded": 4,
+      "errors": []
+    },
+    {
+      "company": "Parafix",
+      "officialWebsite": "",
+      "archives": [],
+      "status": "No verified press archive; existing RSS coverage continues",
+      "articlesAdded": 0,
+      "errors": []
+    },
+    {
+      "company": "Atika System",
+      "officialWebsite": "https://atikasystem.com",
+      "archives": [],
+      "status": "No verified press archive; existing RSS coverage continues",
+      "articlesAdded": 0,
+      "errors": []
+    },
+    {
+      "company": "Jinjiang Ruide Adhesive Products",
+      "officialWebsite": "",
+      "archives": [],
+      "status": "No verified press archive; existing RSS coverage continues",
+      "articlesAdded": 0,
+      "errors": []
+    },
+    {
+      "company": "Quanzhou Welldone",
+      "officialWebsite": "https://cnwelldone.net",
+      "archives": [],
+      "status": "No verified press archive; existing RSS coverage continues",
+      "articlesAdded": 0,
+      "errors": []
+    },
+    {
+      "company": "APLIX",
+      "officialWebsite": "https://aplix.com",
+      "archives": [
+        "https://www.aplix.com/en/news"
+      ],
+      "status": "Checked",
+      "articlesAdded": 12,
+      "errors": []
+    },
+    {
+      "company": "Favourite Fruit Preservation",
+      "officialWebsite": "",
+      "archives": [],
+      "status": "No verified press archive; existing RSS coverage continues",
+      "articlesAdded": 0,
+      "errors": []
+    },
+    {
+      "company": "Quanzhou Huanuo Nonwoven",
+      "officialWebsite": "",
+      "archives": [],
+      "status": "No verified press archive; existing RSS coverage continues",
+      "articlesAdded": 0,
+      "errors": []
+    },
+    {
+      "company": "Quanzhou Lonsun Corporation",
+      "officialWebsite": "https://toplonsun.com",
+      "archives": [],
+      "status": "No verified press archive; existing RSS coverage continues",
+      "articlesAdded": 0,
+      "errors": []
+    },
+    {
+      "company": "Quanzhou Niso Industry",
+      "officialWebsite": "https://qzniso.com",
+      "archives": [
+        "https://qzniso.com/inda-announces-2025-hygienix-innovation-award-finalists_n333",
+        "https://qzniso.com/news",
+        "https://qzniso.com/blog"
+      ],
+      "status": "Checked",
+      "articlesAdded": 54,
+      "errors": []
+    },
+    {
+      "company": "Quanzhou Xingyuan Supply Chain",
+      "officialWebsite": "",
+      "archives": [],
+      "status": "No verified press archive; existing RSS coverage continues",
+      "articlesAdded": 0,
+      "errors": []
+    },
+    {
+      "company": "Fujian Tonggang Industries",
+      "officialWebsite": "https://fjtonggang.com",
+      "archives": [],
+      "status": "No verified press archive; existing RSS coverage continues",
+      "articlesAdded": 0,
+      "errors": []
+    },
+    {
+      "company": "Quanzhou Focus Sanitary Products",
+      "officialWebsite": "",
+      "archives": [],
+      "status": "No verified press archive; existing RSS coverage continues",
+      "articlesAdded": 0,
+      "errors": []
+    },
+    {
+      "company": "Jiangmen Baoguan Adhesive Material",
+      "officialWebsite": "https://bgtape.com",
+      "archives": [],
+      "status": "No verified press archive; existing RSS coverage continues",
+      "articlesAdded": 0,
+      "errors": []
+    },
+    {
+      "company": "Renk Hygiene (Renksan)",
+      "officialWebsite": "",
+      "archives": [],
+      "status": "No verified press archive; existing RSS coverage continues",
+      "articlesAdded": 0,
+      "errors": []
+    },
+    {
+      "company": "Velcro Companies",
+      "officialWebsite": "https://velcro.com",
+      "archives": [
+        "https://www.velcro.com/news-and-blog/categories/news/",
+        "https://www.velcro.com/news-and-blog/"
+      ],
+      "status": "Checked",
+      "articlesAdded": 27,
+      "errors": []
+    },
+    {
+      "company": "Novacel",
+      "officialWebsite": "https://www.novacel-solutions.com/",
+      "archives": [
+        "https://www.novacel-solutions.com/news"
+      ],
+      "status": "Checked",
+      "articlesAdded": 16,
+      "errors": []
+    },
+    {
+      "company": "POLIFILM PROTECTION",
+      "officialWebsite": "https://www.polifilm.com/protection/",
+      "archives": [
+        "https://www.polifilm.com/press/"
+      ],
+      "status": "Checked",
+      "articlesAdded": 38,
+      "errors": []
+    },
+    {
+      "company": "ORAFOL",
+      "officialWebsite": "https://www.orafol.com/",
+      "archives": [
+        "https://www.orafol.com/en/news-and-events/news-events/press"
+      ],
+      "status": "Checked",
+      "articlesAdded": 0,
+      "errors": []
+    },
+    {
+      "company": "tesa",
+      "officialWebsite": "https://www.tesa.com/en",
+      "archives": [
+        "https://www.tesa.com/en/about-tesa/press-insights"
+      ],
+      "status": "Checked",
+      "articlesAdded": 50,
+      "errors": []
+    },
+    {
+      "company": "Scapa (Mativ)",
+      "officialWebsite": "https://www.scapa.com/",
+      "archives": [
+        "https://www.scapa.com/en/news_1"
+      ],
+      "status": "Archive found; automated extraction incomplete",
+      "articlesAdded": 0,
+      "errors": [
+        "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issue"
+      ]
+    }
+  ]
+}
