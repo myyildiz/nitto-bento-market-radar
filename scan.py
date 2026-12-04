@@ -1,4 +1,5 @@
 """Public RSS collector: scans every competitor and discovers possible new entrants."""
+from enrich import summarize
 import datetime as dt, email.utils, hashlib, json, pathlib, re, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 P=pathlib.Path(__file__).resolve().parent
 DATA=P/'data.json'; COMP=P/'competitors.json'; HYGIENE=P/'hygiene_competitors.json'
@@ -43,13 +44,22 @@ for category,scope,query in feeds:
      date='N/A'
     if date!='N/A' and (date<START or date>now.date().isoformat()):continue
     source=(e.findtext('source') or 'Google News RSS').strip()
-    record={'id':'RSS-'+hashlib.sha256(link.encode()).hexdigest()[:16],'category':category,'scope':scope,'priority':'P2' if category=='Competitors & New Entrants' else 'P3','title':title,'summary':'Automatically collected headline; publication claims are not independently verified.','impact':'Potential relevance to Nitto Bento; confirm product overlap.','action':'Open the original source and verify the company, claim and business impact.','source':source,'date':date,'addedAt':now.isoformat(timespec='seconds'),'url':link,'type':'unverified'}
+    summary,summary_status=summarize(title,link,e.findtext('description') or '')
+    record={'id':'RSS-'+hashlib.sha256(link.encode()).hexdigest()[:16],'category':category,'scope':scope,'priority':'P2' if category=='Competitors & New Entrants' else 'P3','title':title,'summary':summary,'summaryStatus':summary_status,'impact':'Potential relevance to Nitto Bento; confirm product overlap.','action':'Open the original source and verify the company, claim and business impact.','source':source,'date':date,'addedAt':now.isoformat(timespec='seconds'),'url':link,'type':'unverified'}
     existing.append(record);known.add(link);added+=1
     if query.startswith('new ') and re.search(r'\b(new|launches|enters|opens|establishes)\b',title,re.I) and re.search(r'\b(manufacturer|supplier|producer|company)\b',title,re.I):
      candidate=title.split(' - ')[0].split(' | ')[0].strip()
      if 5<len(candidate)<100 and not any(x['name'].casefold()==candidate.casefold() for x in competitors):
       competitors.append({'name':candidate,'market':'Unverified','country':'To verify','website':'','description':'Automatically detected potential entrant. Headline is not proof of direct competition.','segment':'Potential competitor','discoveryStatus':'Pending Verification','evidenceUrl':link,'discoveredOn':date});discovered+=1
   except Exception as ex:print('RSS warning',query[:35],str(ex)[:120])
+# Improve older RSS records gradually without altering publication dates.
+updated_summaries=0
+for item in existing:
+ if updated_summaries>=10:break
+ if item.get('type')!='unverified' or item.get('summaryStatus'):continue
+ if item.get('summary','').startswith('Automatically collected headline') or item.get('summary','').startswith('Automatically discovered news headline'):
+  summary,status=summarize(item.get('title',''),item.get('url',''))
+  item['summary']=summary;item['summaryStatus']=status;updated_summaries+=1
 if not success:raise SystemExit('No RSS feeds succeeded; existing files unchanged.')
 cutoff=START
 records['items']=[x for x in existing if x.get('type')!='unverified' or x.get('date','')=='N/A' or x.get('date','')>=cutoff]
