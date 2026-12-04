@@ -14,23 +14,53 @@
 .nav-icon{font-size:18px;width:20px;flex-shrink:0;text-align:center}.nav-name{flex:1;text-align:left;white-space:normal}.nav-count{font-size:12px;font-weight:500;color:#52739e}
 .layout{grid-template-columns:255px minmax(0,1fr)}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.nav{display:flex;flex-direction:row;overflow-x:auto;align-items:center}.nav-heading{white-space:nowrap;padding:8px}.nav button{white-space:nowrap;flex-shrink:0}.nav-name{white-space:nowrap}}
+
+/* Unified bright design */
+[hidden]{display:none!important}
+:root{color:#233b57;background:#f7f9fc;color-scheme:light}
+body{background:#f7f9fc;color:#233b57}
+header{background:#fff;border-bottom:1px solid #e2e9f2;box-shadow:0 2px 14px rgba(27,55,89,.04)}
+h1,.sectionHead h3{color:#172d48}
+small,.muted{color:#667e99}
+.status{background:#e9f8f0;color:#16754b;border-color:#bfe7d1}
+.panel,.card{background:#fff;border:1px solid #e2e9f2;box-shadow:0 5px 22px rgba(25,53,86,.045)}
+.eyebrow{color:#2863a5}.hero p,.card p{color:#506781}.hero h2,.card h4{color:#173451}
+.stat{background:#f0f5fb}.stat strong{color:#1e436c}.stat span,.meta{color:#657d98}
+.schedule em{color:#17875d}.warning{color:#627b94}
+input,select,button{background:#fff;color:#254361;border:1px solid #d7e2ee}
+input::placeholder{color:#8da0b5}button:hover{background:#edf4ff}
+.nav{background:#fff;border:1px solid #e2e9f2;box-shadow:0 5px 22px rgba(25,53,86,.045)}
+.nav-heading{color:#8190a5}.nav button{color:#526a85}.nav button:hover{background:#f1f6fd;color:#235c9f}.nav button.active{background:#e9f1ff;color:#225ca3}
+.nav-count{color:#7d92ac}.badge{background:#edf4fc;color:#376d9e}.p1{background:#fff0f1;color:#b54c5e}.p2{background:#fff5e2;color:#9b6c21}.p3{background:#e8f7f1;color:#28775b}
+.actions a{color:#1d68b3}.empty,.foot{color:#697f99}
+.competitor-intro{color:#637b94;margin:0 0 20px;line-height:1.6}
+.competitor-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:15px}
+.competitor-card{background:#fff;border:1px solid #e1eaf4;border-radius:15px;padding:19px;box-shadow:0 5px 22px rgba(25,53,86,.045);display:flex;flex-direction:column;gap:10px}
+.competitor-card h4{margin:0;color:#1c3858;font-size:19px}.competitor-card p{margin:0;line-height:1.55;font-size:13px;color:#526a83}
+.competitor-tags{display:flex;gap:6px;flex-wrap:wrap}.competitor-tags span{background:#eef4fc;color:#35618f;font-size:11px;padding:5px 8px;border-radius:6px}
+.competitor-card a{color:#1b66ae;text-decoration:none;font-size:13px;font-weight:650;margin-top:auto;padding-top:7px}
+.competitor-filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}.competitor-filters button{border-radius:30px;padding:9px 15px}.competitor-filters button.selected{background:#e4efff;border-color:#9bbce7;color:#225c9e}
+.nav-name{overflow-wrap:anywhere}
+
 </style>
 </head>
 <body>
-<header><div class="brand"><img class="brand-logo" src="Nitto100th.png" alt="Nitto - Innovation for Customers"><div><h1>Bento Market Radar</h1><small>Market Intelligence · Türkiye & Global</small></div></div><span class="status" id="status">● Source-based intelligence</span></header>
+<header><div class="brand"><img class="brand-logo" src="Nitto100th.png" alt="Nitto - Innovation for Customers"><div><h1>Nitto Bento Market Radar</h1><small>Market Intelligence · Türkiye & Global</small></div></div><span class="status" id="status">● Source-based intelligence</span></header>
 <main><div class="hero"><section class="panel"><div class="eyebrow">STRATEGIC INTELLIGENCE / MARKET WATCH</div><h2>Nitto Bento First.<br>Nitto Global Second.</h2><p>Competitor developments, new product and application opportunities, Turkish market signals, and global risks. Each item includes its source, date, business impact, and recommended action.</p><div class="stats"><div class="stat"><strong id="total">0</strong><span>Tracked signals</span></div><div class="stat"><strong id="critical">0</strong><span>High priority</span></div><div class="stat"><strong id="sources">0</strong><span>Linked sources</span></div></div></section><section class="panel"><div class="eyebrow">SCAN CALENDAR</div><div class="schedule">Monday · Wednesday<br>Friday · Sunday<br><em>06:30 · Europe/Istanbul</em></div><p class="muted">Last data update: <b id="updated">loading</b></p><p class="warning" id="scanNote">Automated news scanning is active. Scheduled scans run on Monday, Wednesday, Friday and Sunday at 06:30 Türkiye time. Results are collected from public RSS feeds and are not Think Deeper analyses.</p></section></div>
 <div class="toolbar"><input id="query" placeholder="Search company, product, market, topic, or keyword..." aria-label="Search"><select id="priority"><option value="all">All priorities</option><option value="P1">P1 · Critical</option><option value="P2">P2 · Important</option><option value="P3">P3 · Monitor</option></select><select id="scope"><option value="all">All scopes</option><option value="Bento">Nitto Bento priority</option><option value="Global">Nitto Global</option></select><select id="sort"><option value="score">Sort by impact priority</option><option value="date">Newest first</option></select><button id="export">Download CSV</button></div>
-<div class="layout"><aside class="nav" id="nav"></aside><div><div class="sectionHead"><h3 id="sectionTitle">All developments</h3><small id="count"></small></div><div class="cards" id="cards"></div></div></div>
+<div class="layout"><aside class="nav" id="nav"></aside><div><div class="sectionHead"><h3 id="sectionTitle">All developments</h3><small id="count"></small></div><div class="cards" id="cards"></div><div id="competitorView" hidden></div></div></div>
 <p class="foot">Source verification: Initial records are based on publicly available information. Monitoring opportunities are not confirmed new events. For monitoring entries, the displayed date is the record date, not a verified publication date. Priorities are editorial assessments. Never publish confidential Nitto documents, internal reports, or private customer information on this public website.</p></main>
 <script>
 const $=s=>document.querySelector(s);
 const sections=[
  {heading:'',links:[['Overview','▦','all']]},
  {heading:'COMPANY FOCUS',links:[['Nitto Bento','♜','bento'],['Nitto Global','◎','global']]},
- {heading:'MONITORING AREAS',links:[['Competitor News','⚑','competitors'],['New Entrants','◈','entrants'],['New Product Opportunities','♧','products'],['New Application Opportunities','◎','applications'],['Türkiye Economy','⌁','turkiye'],['Global Economy','◉','economy'],['Marketing Opportunities','▦','marketing']]},
+ {heading:'MONITORING AREAS',links:[['Competitor News','⚑','competitors'],['New Entrants','◈','entrants'],['New Product Opportunities','♧','products'],['New Application Opportunities','◎','applications'],['Türkiye Economy','⌁','turkiye'],['Global Economy','◉','economy'],['Marketing Opportunities','▦','marketing'],['Competitor List','▤','competitor-list']]},
  {heading:'PERSONAL',links:[['Watchlist','♧','watchlist']]}
 ];
 let records=[],active='all';
+const competitors=[{"name": "Novacel", "focus": "Bento", "segment": "Surface Protection", "desc": "Process and protective films for metals, plastics, glass and laser cutting; also technical adhesive tapes.", "url": "https://www.novacel-solutions.com/", "watch": "Protective film innovation, laser-cutting applications and European expansion."}, {"name": "POLIFILM PROTECTION", "focus": "Bento", "segment": "Surface Protection", "desc": "Self-adhesive protective films for stainless steel, coated metals, plastics, automotive and other surfaces.", "url": "https://www.polifilm.com/protection/", "watch": "Film technology, pricing, sustainability and manufacturing capacity."}, {"name": "APLIX", "focus": "Bento", "segment": "Hygiene Fastening", "desc": "Hook-and-loop fastening systems for baby diapers, adult care and other technical markets.", "url": "https://www.aplix.com/en", "watch": "Hygiene closures, hook and loop designs, and sustainable fastening materials."}, {"name": "Lohmann-koester", "focus": "Bento", "segment": "Hygiene Fastening", "desc": "Mechanical and adhesive diaper closure systems, elastic side panels and hygiene components.", "url": "https://www.lohmann-koester.com/home", "watch": "Closure systems, elastic components and hygiene manufacturing innovations."}, {"name": "ORAFOL", "focus": "Global", "segment": "Industrial Adhesives", "desc": "Industrial adhesive tape systems, graphic films and protective film solutions for selected applications.", "url": "https://www.orafol.com/", "watch": "Technical tapes, specialty films and industrial adhesive applications."}, {"name": "tesa", "focus": "Global", "segment": "Industrial Adhesives", "desc": "Global industrial adhesive tapes for bonding, masking, mounting, protection and electronics.", "url": "https://www.tesa.com/en", "watch": "Advanced bonding, automotive, electronics and debonding innovations."}, {"name": "3M", "focus": "Global", "segment": "Industrial Adhesives", "desc": "Broad industrial tape portfolio including surface protective tapes, bonding films and reclosable fasteners.", "url": "https://www.3m.com/3M/en_XW/p/c/tapes/i/electronics/industrial-and-manufacturing/", "watch": "Industrial tape innovation, reclosable fastening and electronics materials."}, {"name": "Avery Dennison Performance Tapes", "focus": "Global", "segment": "Industrial Adhesives", "desc": "Pressure-sensitive adhesive tapes serving automotive, industrial, construction and personal care applications.", "url": "https://tapes.averydennison.com/eu/en/home.html", "watch": "Personal care adhesive solutions, industrial tapes and materials technology."}, {"name": "Scapa (Mativ)", "focus": "Global", "segment": "Industrial Adhesives", "desc": "Industrial bonding and adhesive products for automotive, cable, specialty and healthcare applications.", "url": "https://www.scapa.com/", "watch": "Industrial adhesive product development and Mativ portfolio developments."}];
+let competitorFilter="all";
 const categoryNames={'Rakipler & Yeni Girişler':'Competitors & New Entrants','Ürün & Uygulama':'Products & Applications','Türkiye · İhracat & Teşvik':'Türkiye · Exports & Incentives','Türkiye · Enerji & Vergi':'Türkiye · Energy & Tax','PE · Nafta · Stiren':'PE · Naphtha · Styrene','Küresel Ekonomi':'Global Economy','Webinar & Fuar':'Webinars & Trade Fairs'};
 const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const saved=r=>{try{return localStorage.getItem('save_'+r.id)==='1'}catch{return false}};
@@ -44,20 +74,32 @@ function area(r){
  if(cat==='Products & Applications')return /application|use case|customer segment|new market|industry use/.test(t)?'applications':'products';
  return 'economy';
 }
-function matches(r,key){return key==='all'||key==='watchlist'&&saved(r)||key==='bento'&&r.scope==='Bento'||key==='global'&&r.scope==='Global'||area(r)===key;}
+function matches(r,key){return key==='competitor-list'?false:key==='all'||key==='watchlist'&&saved(r)||key==='bento'&&r.scope==='Bento'||key==='global'&&r.scope==='Global'||area(r)===key;}
 function rank(r){return (r.scope==='Bento'?100:0)+({P1:30,P2:20,P3:10}[r.priority]||0)}
 function label(key){for(const group of sections)for(const [name,,id] of group.links)if(id===key)return name;return 'Overview'}
 function renderNav(){
- $('#nav').innerHTML=sections.map(g=>`${g.heading?`<div class="nav-heading">${g.heading}</div>`:''}${g.links.map(([name,icon,key])=>`<button type="button" data-key="${key}" class="${active===key?'active':''}"><span class="nav-icon" aria-hidden="true">${icon}</span><span class="nav-name">${escapeHtml(name)}</span><span class="nav-count">${records.filter(r=>matches(r,key)).length}</span></button>`).join('')}`).join('');
+ $('#nav').innerHTML=sections.map(g=>`${g.heading?`<div class="nav-heading">${g.heading}</div>`:''}${g.links.map(([name,icon,key])=>`<button type="button" data-key="${key}" class="${active===key?'active':''}"><span class="nav-icon" aria-hidden="true">${icon}</span><span class="nav-name">${escapeHtml(name)}</span><span class="nav-count">${key==='competitor-list'?competitors.length:records.filter(r=>matches(r,key)).length}</span></button>`).join('')}`).join('');
  $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{active=b.dataset.key;renderNav();render()});
 }
 function render(){
+ if(active==='competitor-list'){renderCompetitors();return;}
+ $('#competitorView').hidden=true;$('#cards').hidden=false;
  const q=$('#query').value.toLowerCase(),p=$('#priority').value,s=$('#scope').value;
  const filtered=records.filter(r=>matches(r,active)&&(p==='all'||r.priority===p)&&(s==='all'||r.scope===s)&&text(r).includes(q));
  filtered.sort((a,b)=>$('#sort').value==='date'?String(b.date).localeCompare(String(a.date)):rank(b)-rank(a)||String(b.date).localeCompare(String(a.date)));
  $('#cards').innerHTML=filtered.length?filtered.map(r=>`<article class="card"><div class="top"><span class="badge">${escapeHtml(r.category)}</span><span class="badge ${escapeHtml(String(r.priority).toLowerCase())}">${escapeHtml(r.priority)} · ${r.scope==='Bento'?'BENTO':'GLOBAL'}</span></div><h4>${escapeHtml(r.title)}</h4><p>${escapeHtml(r.summary)}</p><p><b>Impact:</b> ${escapeHtml(r.impact)}</p><p><b>Recommended action:</b> ${escapeHtml(r.action)}</p><div class="meta">${escapeHtml(r.source)} · ${escapeHtml(r.date)} ${r.type==='watch'?'· Monitoring topic':r.type==='unverified'?'· Unverified headline':''}</div><div class="actions"><a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">View source ↗</a><button type="button" data-id="${escapeHtml(r.id)}" class="bookmark">${saved(r)?'★ Saved':'☆ Save'}</button></div></article>`).join(''):'<div class="empty">No results match your filters.</div>';
  $('#count').textContent=filtered.length+' developments';$('#sectionTitle').textContent=label(active);
  document.querySelectorAll('.bookmark').forEach(b=>b.onclick=()=>{const k='save_'+b.dataset.id;try{localStorage.setItem(k,localStorage.getItem(k)==='1'?'0':'1')}catch{}renderNav();render()});
+}
+function renderCompetitors(){
+ const box=$('#competitorView');box.hidden=false;$('#cards').hidden=true;
+ $('#sectionTitle').textContent='Competitor List';
+ const query=$('#query').value.toLowerCase();
+ const scope=$('#scope').value;
+ const selected=competitors.filter(c=>(competitorFilter==='all'||c.focus===competitorFilter)&&(scope==='all'||c.focus===scope)&&[c.name,c.desc,c.segment,c.watch].join(' ').toLowerCase().includes(query));
+ $('#count').textContent=selected.length+' companies';
+ box.innerHTML=`<p class="competitor-intro">A curated directory of relevant market participants across Nitto Bento's core segments and Nitto Global's wider adhesive materials markets. Product overlap varies; inclusion does not imply competition in every product line.</p><div class="competitor-filters">${[['all','All companies'],['Bento','Nitto Bento focus'],['Global','Nitto Global focus']].map(([k,v])=>`<button type="button" data-focus="${k}" class="${competitorFilter===k?'selected':''}">${v}</button>`).join('')}</div><div class="competitor-grid">${selected.map(c=>`<article class="competitor-card"><div class="competitor-tags"><span>${escapeHtml(c.focus==='Bento'?'Bento focus':'Global focus')}</span><span>${escapeHtml(c.segment)}</span></div><h4>${escapeHtml(c.name)}</h4><p>${escapeHtml(c.desc)}</p><p><b>Monitor:</b> ${escapeHtml(c.watch)}</p><a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">Official website ↗</a></article>`).join('')}</div>`;
+ box.querySelectorAll('[data-focus]').forEach(b=>b.onclick=()=>{competitorFilter=b.dataset.focus;renderCompetitors()});
 }
 ['query','priority','scope','sort'].forEach(k=>$('#'+k).addEventListener(k==='query'?'input':'change',render));
 $('#export').onclick=()=>{const lines=[['Date','Category','Scope','Priority','Title','Source','URL'],...records.map(r=>[r.date,r.category,r.scope,r.priority,r.title,r.source,r.url])];const csv='\ufeff'+lines.map(row=>row.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(';')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='nitto-bento-radar.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
