@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T16:13:51.102361+00:00",
+  "updated": "2026-12-04T16:40:10.119606+00:00",
   "companies": [
     {
       "company": "Lohmann-koester",
@@ -20,8 +20,8 @@
         "https://tapes.averydennison.com/na/en/home/insights/news.html",
         "https://www.averydennison.com/en/home/news/press-releases.html"
       ],
-      "status": "Checked",
-      "articlesAdded": 56,
+      "status": "Archive found; automated extraction incomplete",
+      "articlesAdded": 0,
       "errors": [
         "HTTP Error 403: Forbidden"
       ]
@@ -71,7 +71,7 @@
         "https://vantecpro.com/blog/index.html"
       ],
       "status": "Checked",
-      "articlesAdded": 4,
+      "articlesAdded": 0,
       "errors": []
     },
     {
@@ -113,7 +113,7 @@
         "https://www.aplix.com/en/news"
       ],
       "status": "Checked",
-      "articlesAdded": 12,
+      "articlesAdded": 0,
       "errors": []
     },
     {
@@ -149,7 +149,7 @@
         "https://qzniso.com/blog"
       ],
       "status": "Checked",
-      "articlesAdded": 54,
+      "articlesAdded": 0,
       "errors": []
     },
     {
@@ -200,7 +200,7 @@
         "https://www.velcro.com/news-and-blog/"
       ],
       "status": "Checked",
-      "articlesAdded": 27,
+      "articlesAdded": 0,
       "errors": []
     },
     {
@@ -210,7 +210,7 @@
         "https://www.novacel-solutions.com/news"
       ],
       "status": "Checked",
-      "articlesAdded": 16,
+      "articlesAdded": 0,
       "errors": []
     },
     {
@@ -220,7 +220,7 @@
         "https://www.polifilm.com/press/"
       ],
       "status": "Checked",
-      "articlesAdded": 38,
+      "articlesAdded": 0,
       "errors": []
     },
     {
@@ -240,7 +240,7 @@
         "https://www.tesa.com/en/about-tesa/press-insights"
       ],
       "status": "Checked",
-      "articlesAdded": 50,
+      "articlesAdded": 0,
       "errors": []
     },
     {
