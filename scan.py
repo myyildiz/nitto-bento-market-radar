@@ -17,31 +17,41 @@ for c in competitors:
 for q in ['new diaper fastening tape manufacturer launch','new hygiene hook loop fastening supplier market entry','new surface protection film manufacturer capacity']:
  feeds.append(('Competitors & New Entrants','Bento',q))
 now=dt.datetime.now(dt.timezone.utc); added=0; success=0; discovered=0
+START='2026-10-01'
+# Backfill remains enabled until at least one historical feed succeeds.
+backfill=not records.get('historicalBackfillCompleted',False)
+historical_success=0
+
 for category,scope,query in feeds:
- try:
-  url='https://news.google.com/rss/search?'+urllib.parse.urlencode({'q':query+' when:7d','hl':'en-US','gl':'US','ceid':'US:en'})
-  req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
-  with urllib.request.urlopen(req,timeout=18) as response:root=ET.fromstring(response.read())
-  success+=1
-  for e in root.findall('./channel/item')[:6]:
-   title=(e.findtext('title') or '').strip();link=(e.findtext('link') or '').strip()
-   if not title or not link or link in known:continue
-   try:date=email.utils.parsedate_to_datetime(e.findtext('pubDate') or '').date().isoformat()
-   except (TypeError,ValueError,OverflowError):date=now.date().isoformat()
-   source=(e.findtext('source') or 'Google News RSS').strip()
-   record={'id':'RSS-'+hashlib.sha256(link.encode()).hexdigest()[:16],'category':category,'scope':scope,'priority':'P2' if category=='Competitors & New Entrants' else 'P3','title':title,'summary':'Automatically collected headline; publication claims are not independently verified.','impact':'Potential relevance to Nitto Bento; confirm product overlap.','action':'Open the original source and verify the company, claim and business impact.','source':source,'date':date,'url':link,'type':'unverified'}
-   existing.append(record);known.add(link);added+=1
-   # Candidate discovery: only add if a headline explicitly describes a new manufacturer/supplier
-   # and the source publisher can be identified; not a verified competitor.
-   if query.startswith('new ') and re.search(r'\b(new|launches|enters|opens|establishes)\b',title,re.I) and re.search(r'\b(manufacturer|supplier|producer|company)\b',title,re.I):
-    candidate=title.split(' - ')[0].split(' | ')[0].strip()
-    if 5<len(candidate)<100 and not any(x['name'].casefold()==candidate.casefold() for x in competitors):
-     competitors.append({'name':candidate,'market':'Unverified','country':'To verify','website':'','description':'Automatically detected potential entrant. Headline is not proof of direct competition.','segment':'Potential competitor','discoveryStatus':'Pending Verification','evidenceUrl':link,'discoveredOn':date});discovered+=1
- except Exception as ex:print('RSS warning',query[:35],str(ex)[:120])
+ for historical in ([True,False] if backfill else [False]):
+  try:
+   q = query + (f' after:{START} before:{(now.date()+dt.timedelta(days=1)).isoformat()}' if historical else ' when:7d')
+   url='https://news.google.com/rss/search?'+urllib.parse.urlencode({'q':q,'hl':'en-US','gl':'US','ceid':'US:en'})
+   req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
+   with urllib.request.urlopen(req,timeout=18) as response:root=ET.fromstring(response.read())
+   success+=1
+   if historical:historical_success+=1
+   for e in root.findall('./channel/item')[:100 if historical else 12]:
+    title=(e.findtext('title') or '').strip();link=(e.findtext('link') or '').strip()
+    if not title or not link or link in known:continue
+    try:date=email.utils.parsedate_to_datetime(e.findtext('pubDate') or '').date().isoformat()
+    except (TypeError,ValueError,OverflowError):
+     # Keep the article without inventing a publication date.
+     date='N/A'
+    if date!='N/A' and (date<START or date>now.date().isoformat()):continue
+    source=(e.findtext('source') or 'Google News RSS').strip()
+    record={'id':'RSS-'+hashlib.sha256(link.encode()).hexdigest()[:16],'category':category,'scope':scope,'priority':'P2' if category=='Competitors & New Entrants' else 'P3','title':title,'summary':'Automatically collected headline; publication claims are not independently verified.','impact':'Potential relevance to Nitto Bento; confirm product overlap.','action':'Open the original source and verify the company, claim and business impact.','source':source,'date':date,'url':link,'type':'unverified'}
+    existing.append(record);known.add(link);added+=1
+    if query.startswith('new ') and re.search(r'\b(new|launches|enters|opens|establishes)\b',title,re.I) and re.search(r'\b(manufacturer|supplier|producer|company)\b',title,re.I):
+     candidate=title.split(' - ')[0].split(' | ')[0].strip()
+     if 5<len(candidate)<100 and not any(x['name'].casefold()==candidate.casefold() for x in competitors):
+      competitors.append({'name':candidate,'market':'Unverified','country':'To verify','website':'','description':'Automatically detected potential entrant. Headline is not proof of direct competition.','segment':'Potential competitor','discoveryStatus':'Pending Verification','evidenceUrl':link,'discoveredOn':date});discovered+=1
+  except Exception as ex:print('RSS warning',query[:35],str(ex)[:120])
 if not success:raise SystemExit('No RSS feeds succeeded; existing files unchanged.')
-cutoff=(now.date()-dt.timedelta(days=60)).isoformat()
-records['items']=[x for x in existing if x.get('type')!='unverified' or x.get('date','')>=cutoff]
+cutoff=START
+records['items']=[x for x in existing if x.get('type')!='unverified' or x.get('date','')=='N/A' or x.get('date','')>=cutoff]
+records['historicalBackfillCompleted']=bool(historical_success) or records.get('historicalBackfillCompleted',False)
 records['updated']=now.strftime('%Y-%m-%d %H:%M UTC | Automated RSS scan')
 DATA.write_text(json.dumps(records,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 COMP.write_text(json.dumps(competitors,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-print(f'Successful feeds: {success}/{len(feeds)}; new headlines: {added}; candidate entrants: {discovered}; competitors: {len(competitors)}')
+print(f'Successful feed requests: {success}; historical requests: {historical_success}; new headlines: {added}; candidate entrants: {discovered}; competitors: {len(competitors)}')
