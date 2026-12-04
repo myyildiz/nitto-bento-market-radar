@@ -1,0 +1,1 @@
+Rollback to RSS-only. Replace index.html and .github/workflows/radar.yml in GitHub. Keep scan.py, data.json and Nitto100th.png unchanged. Delete analyze.py and analysis.json if present. Delete OPENAI_API_KEY from Settings > Secrets and variables > Actions. No paid AI calls after workflow replacement.
