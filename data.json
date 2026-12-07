@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06 04:37 UTC | Application follow-up scan",
+  "updated": "2026-12-07 04:50 UTC | Application follow-up scan",
   "items": [
     {
       "id": "R001",
@@ -7496,34 +7496,37 @@
       "id": "18fd4fdfc6ef5b99",
       "title": "AI spending faces a global reckoning - Aju Press",
       "category": "Türkiye Economy",
-      "summary": "",
+      "summary": "Source article text unavailable. Select View source to read the full report.",
       "source": "Aju Press",
       "date": "2026-12-05",
       "addedAt": "2026-12-06T04:33:38.610917+00:00",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFByTlJsVXBDU3BtNlNXbVJBSWJTcjVIVk1TbmcybV8wYmxPSFRUYUkzX1JSNFpXTTJXUGdhbFNRSV9HejFncnktTnFRUDUyM0dfdmVlUlNaWTJwYXM?oc=5",
-      "type": "unverified"
+      "type": "unverified",
+      "summaryStatus": "Source text unavailable"
     },
     {
       "id": "4160b7d6949cf540",
       "title": "Türkiye targets over $30B in incentives for chip, battery and AI sectors by 2030 - Türkiye Today",
       "category": "Türkiye Economy",
-      "summary": "",
+      "summary": "Source article text unavailable. Select View source to read the full report.",
       "source": "Türkiye Today",
       "date": "2026-12-05",
       "addedAt": "2026-12-06T04:33:38.610917+00:00",
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNMldvQWhDN1VPMlFJQTl0WFd6czdMXzZCVXdQeEM3S2U5d3lWei0xM255cFJWY1ZwbUF1MENYbXB1WUZURFZWVGl2Y1FNWDdjdk5YYnR3OUlKRDJhQzdCTGw4VWJ0NTNxQUVGZ0V5dlNQSTk0UnJ3MmpUbWFNRHlfXzNiNTVXdDl1WkQ1cWtEd2J1WmxYQ1NOeUJJUXVkanNFZ1lYaDc4Z2lYZE9xU1IyMGJxM0xYSnhxWXFEb0FhTDdidw?oc=5",
-      "type": "unverified"
+      "type": "unverified",
+      "summaryStatus": "Source text unavailable"
     },
     {
       "id": "2be95bac908f585d",
       "title": "EU's free trade stance faces scrutiny over 'Made in EU' plans affecting Türkiye - Türkiye Today",
       "category": "Türkiye Economy",
-      "summary": "",
+      "summary": "Source article text unavailable. Select View source to read the full report.",
       "source": "Türkiye Today",
       "date": "2026-12-06",
       "addedAt": "2026-12-06T04:33:38.610917+00:00",
       "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNN0RPY1hLNXB3RldKUFB3amR1V3JETTVGcEp6blFGMHRSRlRvNk5MVWk4T0pBazktZkpwU01qcktDVHpaWWx5MWRwU1N4S0RlamwzSXc0R3d1WEFYTEQ3dDNwUzR3NHUwbmpjZk8wc1BocUtDRFBlLXh3YThsWVBDUTB4c2tnYlNDQkg4SHc3V2p0Wmh2NEFIS21XWG5rSnp3NmlpUDByRjRMMzlISWZWRUNnN0dmS2dSanlVeGZRQQ?oc=5",
-      "type": "unverified"
+      "type": "unverified",
+      "summaryStatus": "Source text unavailable"
     },
     {
       "id": "e99bad3c81a22186",
@@ -7601,6 +7604,61 @@
       "addedAt": "2026-12-06T04:37:37+00:00",
       "url": "https://aliplast.com/en/blog/news-3/aliplast-sets-a-new-standard-in-sustainability-124",
       "type": "official"
+    },
+    {
+      "id": "0e1d84bf2af384f7",
+      "title": "Swara Baby Products IPO size cut to Rs 632-cr after 66 pc subscription - ET Retail",
+      "category": "Application Follow-up",
+      "summary": "",
+      "source": "ET Retail",
+      "date": "2026-12-07",
+      "addedAt": "2026-12-07T04:47:11.083584+00:00",
+      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOWVdveWJoZW44TVhQWlpCR0oyeTZnVFBOR29RS21aTWNqaFRKRk9DTDRtLWZkOV9jcXA0TlZqdmNBekFncGZLNkEyS3dDdVRKZ2xieURacGZZWW03cEpsdHBqaklVM1N4bVBLSExteklVQjFkcmpkcFhmLUEwR0IzeDRienR2dURZcnhRRTlDSk9OZi1kdWJoQi1xOVJ4azhfNlQwVURYMVVac1dWZ3Q2b0FjbmJxVnFoOE5oTGVqU2dKNlFyWW9iMUlxMXlqUHdxOUkwRERrWW95N3gxc3VhaFhaZGxxaGfSAecBQVVfeXFMTllXb3liaGVuOE1YUFpaQkdKMnk2Z1RQTkdvUUttWk1jamhUSkZPQ0w0bS1mZDlfY3FwNE5WanZjQXpBZ3BmSzZBMkt3Q3VUSmdsYnlEWnBmWVltN3BKbHRwampJVTNTeG1QS0hMbXpJVUIxZHJqZHBYZi1BMEdCM3g0Ynp0dnVEWXJ4UUU5Q0pPTmYtZHViaEItcTlSeGs4XzZUMFVEWDFVWnNXVmd0Nm9BY25icVZxaDhOaExlalNnSjZRcllvYjFJcTF5alB3cTlJMEREa1lveTd4MXN1YWhYWmRscWhn?oc=5",
+      "type": "unverified"
+    },
+    {
+      "id": "e91155943bbac1d4",
+      "title": "New EVco names Avery Dennison as preferred wrap supplier - Wide Format Image",
+      "category": "Competitor News",
+      "summary": "",
+      "source": "Wide Format Image",
+      "date": "2026-12-02",
+      "addedAt": "2026-12-07T04:47:11.083584+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNZTFoaVRkbktQSlpqM0QydlJfZkpfamV0SDlsTkNsUzROOHdKRkFGd1lJTGxDWlgta1NkY0FXbG5JV0ZyVWxGdWppQVpsb3Z0b3NqZnFZTkRxb08yUE56OEFqWWk0WF9zaVJBS3JGYzE2eGtoUGs0aGhsQUVuUDM1YTVrbWl0NDVBMEJfR1lwX2piSXQwSWhvTURsUS16cU5uaGZZ?oc=5",
+      "type": "unverified"
+    },
+    {
+      "id": "6c7e79d69fa49113",
+      "title": "Slate Pickup Skips Paint for Vinyl Wraps - Design News",
+      "category": "Competitor News",
+      "summary": "",
+      "source": "Design News",
+      "date": "2026-12-01",
+      "addedAt": "2026-12-07T04:47:11.083584+00:00",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQSUdZVXJWTV9zbjNSZXJScDh3MVIwdkpGUTdpSE1zU1psZ2ltcTZaZkRObW81SDZWNFpocE5lYy1wdjh0MU5VaFlLTnk4UmZUNDAwNDdXUkFGcjJORks4QjhYbjdCMkRRVkVOblFBVy05aV93UFVaU3FMM3hPWmlUaml2WHBwM0hRUWR4X3JB?oc=5",
+      "type": "unverified"
+    },
+    {
+      "id": "499e64e34a24bba1",
+      "title": "Industry Roundup: Michael's Collision CARSTAR Helps Raise Over $20,000 for CREF, WIN Names 2027 Board Members, and More - Autobody News",
+      "category": "Competitor News",
+      "summary": "",
+      "source": "Autobody News",
+      "date": "2026-12-04",
+      "addedAt": "2026-12-07T04:47:11.083584+00:00",
+      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQZkJpRGJncm1zN3h0U1Y3anUxOGwwei1SWndvY1FROTVXOFVELWVCVndTMmhSQk9kSUxmZG9VSlRqbWRCYVN3bmJrRXg3WWM5cjN5WXIxVW9ZZ1ota1NHZ1VTNXBLTlpJRzZ5cGFJSjZrTmlTWDlzZWd5WVdyaUk3eWt2cngydzN3Y3NDSmlzU05zb2pvSnhvdGNLY1BTREYtNXpycWcwRm12ZTJRVG1xaWRGa21jLUJtbC1uczV5aUR0QkhnSElDbXE4SzJJdDhtVTF5aWNWa2FzcWNUNTZSWmNR?oc=5",
+      "type": "unverified"
+    },
+    {
+      "id": "71560c6a6f116bdf",
+      "title": "Irma Erinda joins Indosat as Senior Vice President, Human Resources – People & Culture - https://hrtoday.in/",
+      "category": "Competitor News",
+      "summary": "",
+      "source": "https://hrtoday.in/",
+      "date": "2026-12-01",
+      "addedAt": "2026-12-07T04:47:11.083584+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxObENHQlZMZEQtYVFLODNEenBCZkFvclRnd3JFcGJYV0pnTTVaN05feW1KM0JuR051cGxORlRtcDd5UUlsOFdtUlJ5NzJvdFFvaHhhdEFaX0hGSHJndWozN19BMEFXOVVGYlRKOGx0bURFcUZxcTQ0bzhsaWw0bHRQcUg1a2lnOWMzX2x2OEd2NjBvSzBhWlhJT0dMVkVzUFR5V0NR?oc=5",
+      "type": "unverified"
     }
   ],
   "historicalBackfillCompleted": true

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T04:33:47.450579+00:00",
+  "updated": "2026-12-07T04:47:19.213098+00:00",
   "companies": [
     {
       "company": "Lohmann-koester",
@@ -23,6 +23,7 @@
       "status": "Archive found; automated extraction incomplete",
       "articlesAdded": 0,
       "errors": [
+        "HTTP Error 403: Forbidden",
         "HTTP Error 403: Forbidden"
       ]
     },
