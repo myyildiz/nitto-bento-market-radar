@@ -1,0 +1,370 @@
+{
+  "description": "Public industry monitoring directory. Inclusion does not indicate any commercial relationship with Nitto.",
+  "companies": [
+    {
+      "company": "abena.com",
+      "sector": "Hygiene",
+      "website": "https://abena.com/"
+    },
+    {
+      "company": "attends.com",
+      "sector": "Hygiene",
+      "website": "https://attends.com/"
+    },
+    {
+      "company": "ccsol.it",
+      "sector": "Hygiene",
+      "website": "https://ccsol.it/"
+    },
+    {
+      "company": "canped.com",
+      "sector": "Hygiene",
+      "website": "https://canped.com/"
+    },
+    {
+      "company": "drylocktechnologies.com",
+      "sector": "Hygiene",
+      "website": "https://drylocktechnologies.com/"
+    },
+    {
+      "company": "eruslusaglik.com",
+      "sector": "Hygiene",
+      "website": "https://eruslusaglik.com/"
+    },
+    {
+      "company": "essity.com",
+      "sector": "Hygiene",
+      "website": "https://essity.com/"
+    },
+    {
+      "company": "evyap.com.tr",
+      "sector": "Hygiene",
+      "website": "https://evyap.com.tr/"
+    },
+    {
+      "company": "fatergroup.com",
+      "sector": "Hygiene",
+      "website": "https://fatergroup.com/"
+    },
+    {
+      "company": "ficosota.com",
+      "sector": "Hygiene",
+      "website": "https://ficosota.com/"
+    },
+    {
+      "company": "finehh.com",
+      "sector": "Hygiene",
+      "website": "https://finehh.com/"
+    },
+    {
+      "company": "firstquality.com",
+      "sector": "Hygiene",
+      "website": "https://firstquality.com/"
+    },
+    {
+      "company": "hayat.com",
+      "sector": "Hygiene",
+      "website": "https://hayat.com/"
+    },
+    {
+      "company": "kimberly-clark.com.mx",
+      "sector": "Hygiene",
+      "website": "https://kimberly-clark.com.mx/"
+    },
+    {
+      "company": "lohmann-koester.com",
+      "sector": "Hygiene",
+      "website": "https://lohmann-koester.com/"
+    },
+    {
+      "company": "megadis.gr",
+      "sector": "Hygiene",
+      "website": "https://megadis.gr/"
+    },
+    {
+      "company": "molyare.com",
+      "sector": "Hygiene",
+      "website": "https://molyare.com/"
+    },
+    {
+      "company": "napconational.com",
+      "sector": "Hygiene",
+      "website": "https://napconational.com/"
+    },
+    {
+      "company": "nitoms.com",
+      "sector": "Hygiene",
+      "website": "https://nitoms.com/"
+    },
+    {
+      "company": "nitto.com",
+      "sector": "Hygiene",
+      "website": "https://nitto.com/"
+    },
+    {
+      "company": "nobelhygiene.com",
+      "sector": "Hygiene",
+      "website": "https://nobelhygiene.com/"
+    },
+    {
+      "company": "ontex.com",
+      "sector": "Hygiene",
+      "website": "https://ontex.com/"
+    },
+    {
+      "company": "pakten.com.tr",
+      "sector": "Hygiene",
+      "website": "https://pakten.com.tr/"
+    },
+    {
+      "company": "hartmann.info",
+      "sector": "Hygiene",
+      "website": "https://hartmann.info/"
+    },
+    {
+      "company": "unipredo.com",
+      "sector": "Hygiene",
+      "website": "https://unipredo.com/"
+    },
+    {
+      "company": "principlebusinessenterprises.com",
+      "sector": "Hygiene",
+      "website": "https://principlebusinessenterprises.com/"
+    },
+    {
+      "company": "pg.com",
+      "sector": "Hygiene",
+      "website": "https://pg.com/"
+    },
+    {
+      "company": "seni.com",
+      "sector": "Hygiene",
+      "website": "https://seni.com/"
+    },
+    {
+      "company": "septona.gr",
+      "sector": "Hygiene",
+      "website": "https://septona.gr/"
+    },
+    {
+      "company": "sevinclersaglik.com",
+      "sector": "Hygiene",
+      "website": "https://sevinclersaglik.com/"
+    },
+    {
+      "company": "softys.com",
+      "sector": "Hygiene",
+      "website": "https://softys.com/"
+    },
+    {
+      "company": "unicharm.com.cn",
+      "sector": "Hygiene",
+      "website": "https://unicharm.com.cn/"
+    },
+    {
+      "company": "violeta.com",
+      "sector": "Hygiene",
+      "website": "https://violeta.com/"
+    },
+    {
+      "company": "wemydrbrowns.com",
+      "sector": "Hygiene",
+      "website": "https://wemydrbrowns.com/"
+    },
+    {
+      "company": "zarrinroya.com",
+      "sector": "Hygiene",
+      "website": "https://zarrinroya.com/"
+    },
+    {
+      "company": "kimberly-clark.com",
+      "sector": "Hygiene",
+      "website": "https://kimberly-clark.com/"
+    },
+    {
+      "company": "kao.com",
+      "sector": "Hygiene",
+      "website": "https://kao.com/"
+    },
+    {
+      "company": "daio-paper.co.jp",
+      "sector": "Hygiene",
+      "website": "https://daio-paper.co.jp/"
+    },
+    {
+      "company": "natracare.com",
+      "sector": "Hygiene",
+      "website": "https://natracare.com/"
+    },
+    {
+      "company": "ilkassaglik.com",
+      "sector": "Hygiene",
+      "website": "https://ilkassaglik.com/"
+    },
+    {
+      "company": "swarababy.com",
+      "sector": "Hygiene",
+      "website": "https://swarababy.com/"
+    },
+    {
+      "company": "dnrhealthcare.com",
+      "sector": "Hygiene",
+      "website": "https://dnrhealthcare.com/"
+    },
+    {
+      "company": "smilepadindia.com",
+      "sector": "Hygiene",
+      "website": "https://smilepadindia.com/"
+    },
+    {
+      "company": "rasamindiaventures.com",
+      "sector": "Hygiene",
+      "website": "https://rasamindiaventures.com/"
+    },
+    {
+      "company": "mili.com.br",
+      "sector": "Hygiene",
+      "website": "https://mili.com.br/"
+    },
+    {
+      "company": "eurobands.com",
+      "sector": "Industrial",
+      "website": "https://eurobands.com/"
+    },
+    {
+      "company": "alumil.com",
+      "sector": "Industrial",
+      "website": "https://alumil.com/"
+    },
+    {
+      "company": "aperam.com",
+      "sector": "Industrial",
+      "website": "https://aperam.com/"
+    },
+    {
+      "company": "arcelik.com.tr",
+      "sector": "Industrial",
+      "website": "https://arcelik.com.tr/"
+    },
+    {
+      "company": "asasalu.com.tr",
+      "sector": "Industrial",
+      "website": "https://asasalu.com.tr/"
+    },
+    {
+      "company": "assanaluminyum.com",
+      "sector": "Industrial",
+      "website": "https://assanaluminyum.com/"
+    },
+    {
+      "company": "basf.com",
+      "sector": "Industrial",
+      "website": "https://basf.com/"
+    },
+    {
+      "company": "egeprofil.com.tr",
+      "sector": "Industrial",
+      "website": "https://egeprofil.com.tr/"
+    },
+    {
+      "company": "elval-colour.com",
+      "sector": "Industrial",
+      "website": "https://elval-colour.com/"
+    },
+    {
+      "company": "nitto.com",
+      "sector": "Industrial",
+      "website": "https://nitto.com/"
+    },
+    {
+      "company": "stacbond.com",
+      "sector": "Industrial",
+      "website": "https://stacbond.com/"
+    },
+    {
+      "company": "sisecam.com",
+      "sector": "Industrial",
+      "website": "https://sisecam.com/"
+    },
+    {
+      "company": "veka.com",
+      "sector": "Industrial",
+      "website": "https://veka.com/"
+    },
+    {
+      "company": "cortizo.com",
+      "sector": "Industrial",
+      "website": "https://cortizo.com/"
+    },
+    {
+      "company": "reynaers.com",
+      "sector": "Industrial",
+      "website": "https://reynaers.com/"
+    },
+    {
+      "company": "schueco.com",
+      "sector": "Industrial",
+      "website": "https://schueco.com/"
+    },
+    {
+      "company": "aluprof.com",
+      "sector": "Industrial",
+      "website": "https://aluprof.com/"
+    },
+    {
+      "company": "aluplast.net",
+      "sector": "Industrial",
+      "website": "https://aluplast.net/"
+    },
+    {
+      "company": "deceuninck.com",
+      "sector": "Industrial",
+      "website": "https://deceuninck.com/"
+    },
+    {
+      "company": "profine-group.com",
+      "sector": "Industrial",
+      "website": "https://profine-group.com/"
+    },
+    {
+      "company": "aliplast.com",
+      "sector": "Industrial",
+      "website": "https://aliplast.com/"
+    },
+    {
+      "company": "heroal.com",
+      "sector": "Industrial",
+      "website": "https://heroal.com/"
+    },
+    {
+      "company": "outokumpu.com",
+      "sector": "Industrial",
+      "website": "https://outokumpu.com/"
+    },
+    {
+      "company": "thyssenkrupp-materials-processing-europe.com",
+      "sector": "Industrial",
+      "website": "https://thyssenkrupp-materials-processing-europe.com/"
+    },
+    {
+      "company": "alucobondusa.com",
+      "sector": "Industrial",
+      "website": "https://alucobondusa.com/"
+    },
+    {
+      "company": "alpolic-americas.com",
+      "sector": "Industrial",
+      "website": "https://alpolic-americas.com/"
+    },
+    {
+      "company": "alubondusa.com",
+      "sector": "Industrial",
+      "website": "https://alubondusa.com/"
+    },
+    {
+      "company": "saray.com",
+      "sector": "Industrial",
+      "website": "https://saray.com/"
+    }
+  ]
+}
