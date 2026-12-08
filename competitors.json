@@ -265,3 +265,13 @@
     "discoveryStatus": "Listed"
   }
 ]
+{
+  "name": "INDEVCO Group",
+  "market": "Global",
+  "country": "Lebanon",
+  "website": "https://www.indevcogroup.com/",
+  "description": "Hygiene fastening components including adhesive diaper tapes, mechanical hook and mini-hook tapes, and PE frontal tapes. The group also manufactures baby diapers and other hygiene products through its businesses and brands.",
+  "segment": "Hygiene",
+  "discoveryStatus": "Verified official product portfolio",
+  "newsUrl": "https://news.indevcogroup.com/"
+}
