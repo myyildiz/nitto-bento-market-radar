@@ -27,6 +27,8 @@ jobs:
         run: python application_scan.py
       - name: Add source-based market news summaries
         run: python enrich_all.py
+      - name: Monitor public application companies
+        run: python application_monitor_scan.py
       - name: Save results
         run: |
           git config user.name market-radar-bot
