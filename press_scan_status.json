@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T04:47:19.213098+00:00",
+  "updated": "2026-12-15T15:10:49.907108+00:00",
   "companies": [
     {
       "company": "Lohmann-koester",
@@ -23,6 +23,9 @@
       "status": "Archive found; automated extraction incomplete",
       "articlesAdded": 0,
       "errors": [
+        "<urlopen error _ssl.c:994: The handshake operation timed out>",
+        "<urlopen error _ssl.c:994: The handshake operation timed out>",
+        "<urlopen error _ssl.c:994: The handshake operation timed out>",
         "HTTP Error 403: Forbidden",
         "HTTP Error 403: Forbidden"
       ]
@@ -201,7 +204,7 @@
         "https://www.velcro.com/news-and-blog/"
       ],
       "status": "Checked",
-      "articlesAdded": 0,
+      "articlesAdded": 1,
       "errors": []
     },
     {
@@ -241,7 +244,7 @@
         "https://www.tesa.com/en/about-tesa/press-insights"
       ],
       "status": "Checked",
-      "articlesAdded": 0,
+      "articlesAdded": 1,
       "errors": []
     },
     {
@@ -255,6 +258,18 @@
       "errors": [
         "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issue"
       ]
+    },
+    {
+      "company": "INDEVCO Group",
+      "officialWebsite": "https://www.indevcogroup.com/",
+      "archives": [
+        "https://www.indevcogroup.com/en/news",
+        "https://www.indevcogroup.com/en/news/private-celebrates-confidence-and-womens-empowerment-at-miss-lebanon-2026-231",
+        "https://www.indevcogroup.com/en/news/indevco-supply-chain-marks-mens-health-day-with-a-talk-on-cancer-awareness-and-mental-well-being-230"
+      ],
+      "status": "Checked",
+      "articlesAdded": 17,
+      "errors": []
     }
   ]
 }
