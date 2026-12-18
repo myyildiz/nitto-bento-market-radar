@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T04:11:14.831144+00:00",
+  "updated": "2026-12-18T04:16:59.226517+00:00",
   "companies": [
     {
       "company": "Lohmann-koester",
@@ -20,26 +20,11 @@
         "https://tapes.averydennison.com/na/en/home/insights/news.html",
         "https://www.averydennison.com/en/home/news/press-releases.html"
       ],
-      "status": "Checked",
-      "articlesAdded": 1,
+      "status": "Archive found; automated extraction incomplete",
+      "articlesAdded": 0,
       "errors": [
         "The read operation timed out",
-        "The read operation timed out",
-        "The read operation timed out",
-        "The read operation timed out",
-        "The read operation timed out",
-        "The read operation timed out",
-        "The read operation timed out",
-        "The read operation timed out",
-        "The read operation timed out",
-        "The read operation timed out",
-        "The read operation timed out",
-        "The read operation timed out",
-        "The read operation timed out",
-        "The read operation timed out",
-        "The read operation timed out",
-        "The read operation timed out",
-        "The read operation timed out"
+        "HTTP Error 403: Forbidden"
       ]
     },
     {
@@ -280,7 +265,7 @@
         "https://www.indevcogroup.com/en/news/indevco-supply-chain-marks-mens-health-day-with-a-talk-on-cancer-awareness-and-mental-well-being-230"
       ],
       "status": "Checked",
-      "articlesAdded": 10,
+      "articlesAdded": 5,
       "errors": []
     }
   ]
